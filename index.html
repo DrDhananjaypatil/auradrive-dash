@@ -369,6 +369,116 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
 @media (prefers-reduced-motion: reduce) {
   .rose .ring { transition: none; }
 }
+
+/* ---------- Added: air quality, next sun/prayer time, trip footer, drive mode ---------- */
+.chip.aqi-good { color: var(--ok); }
+.chip.aqi-mid { color: #ffcf5a; border-color: color-mix(in srgb, #ffcf5a 45%, transparent); }
+.chip.aqi-bad { color: #ff8a5c; border-color: color-mix(in srgb, #ff8a5c 50%, transparent); background: color-mix(in srgb, #ff8a5c 10%, var(--panel)); }
+.chip.aqi-severe { color: #fff; border-color: var(--bad); background: color-mix(in srgb, var(--bad) 55%, var(--panel)); }
+.wxnext { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; }
+.wxnext .k { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.wxnext b { font-size: 16px; color: var(--a2-soft); }
+.wxnext .in { color: var(--muted); }
+.label .linkish { background: none; border: 0; padding: 0; color: var(--a2-soft); cursor: pointer; letter-spacing: 0.08em; font-size: 12px; text-transform: none; }
+.tripon { color: var(--ok); font-size: 11px; letter-spacing: 0.12em; display: inline-flex; align-items: center; gap: 5px; }
+.tripon::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.tripfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.tripfoot .pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--panel); white-space: nowrap; }
+.tripfoot .pill b { color: var(--fg); font-weight: 700; }
+.tripfoot .pill.warn { color: #ffcf5a; border-color: color-mix(in srgb, #ffcf5a 50%, transparent); }
+.tripfoot .pill.over { color: #fff; border-color: var(--bad); background: color-mix(in srgb, var(--bad) 45%, var(--panel)); }
+.tripfoot .pill.over b, .tripfoot .pill.warn b { color: inherit; }
+.tripfoot .reset { position: static; margin-left: auto; }
+#driveExit { border-color: var(--a2); color: var(--a2-soft); }
+
+/* Drive mode: one big dial and the trip numbers, nothing else */
+.app.drive {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "top top" "speed trip" "music music";
+}
+.app.drive .clock, .app.drive .weather, .app.drive .compass, .app.drive .dock { display: none; }
+.app.drive .readout .value { font-size: clamp(90px, 18vmin, 220px); }
+.app.drive .trip .stats { gap: 12px; }
+.app.drive .trip .stat { background: var(--panel-2); border: 1px solid var(--line); border-radius: calc(var(--radius) * 0.7); padding: 12px 14px; }
+.app.drive .trip .stat .v { font-size: clamp(28px, 5.5vmin, 52px); }
+.app.drive .trip .stat:nth-child(1) { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.app.drive .trip .stat:nth-child(2) { border-color: color-mix(in srgb, var(--a1) 45%, var(--line)); }
+.app.drive .trip .stat:nth-child(3) { border-color: color-mix(in srgb, var(--a2) 45%, var(--line)); }
+.app.drive .trip .stat:nth-child(4) { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+
+/* Wider sheets for history, replay, timer and charging */
+.sheet.wide { width: min(1040px, 100%); }
+.sheet .split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+#tripsSheet .split, #timerSheet .split { align-items: stretch; }
+.tspeed-card { display: grid; place-content: center; text-align: center; min-height: 100%; }
+.card { background: var(--panel-2); border: 1px solid var(--line); border-radius: calc(var(--radius) * 0.7); padding: 14px 16px; min-width: 0; }
+.big { font-family: var(--font-display); font-size: clamp(34px, 6vmin, 56px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.big small { font-size: 0.4em; color: var(--muted); margin-left: 4px; font-weight: 600; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.kv:last-child { border-bottom: 0; }
+.kv span:first-child { color: var(--muted); }
+.kv span:last-child { font-weight: 700; text-align: right; }
+.good-pill { display: inline-block; margin-top: 8px; font-size: 12px; padding: 3px 10px; border-radius: 999px; color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.periodbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.periodbar .when { text-align: center; min-width: 150px; }
+.periodbar .when b { display: block; font-size: 15px; }
+.periodbar .when span { font-size: 12px; color: var(--muted); }
+.navbtn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; font-size: 18px; }
+.navbtn:disabled { opacity: 0.35; cursor: default; }
+.periodbar .seg { margin-left: auto; }
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 190px; padding-top: 22px; }
+.bar { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
+.bar i { display: block; width: 100%; max-width: 30px; min-height: 3px; border-radius: 6px 6px 2px 2px; background: color-mix(in srgb, var(--a1) 30%, var(--track)); position: relative; }
+.bar.has i { background: linear-gradient(180deg, var(--a2), var(--a1)); }
+.bar.now i { outline: 2px dashed color-mix(in srgb, var(--a2) 70%, transparent); outline-offset: 2px; }
+.bar i em { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 3px; font-style: normal; font-size: 11px; color: var(--a2-soft); white-space: nowrap; }
+.bar span { font-size: 11px; color: var(--muted); }
+.trips-list .item { cursor: pointer; }
+.trips-list .item:hover { border-color: var(--a1); }
+.replay canvas { width: 100%; height: 340px; display: block; border-radius: 12px; background: #0b0a12; touch-action: none; }
+.replay .ctrls { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.replay .ctrls input { flex: 1; min-width: 0; accent-color: var(--a2); }
+.timer-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.timer-tabs button { text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; }
+.timer-tabs button b { display: block; font-size: 16px; }
+.timer-tabs button span { font-size: 12px; color: var(--muted); }
+.timer-tabs button[aria-pressed="true"] { background: var(--a2); color: var(--bg); border-color: var(--a2); }
+.timer-tabs button[aria-pressed="true"] span { color: inherit; opacity: 0.8; }
+.tbig { font-family: var(--font-display); font-size: clamp(64px, 14vmin, 140px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.tsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.tsteps div { padding: 8px 10px; border-radius: 10px; font-size: 13px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
+.tsteps div.on { background: color-mix(in srgb, var(--ok) 18%, var(--panel)); border-color: color-mix(in srgb, var(--ok) 50%, transparent); color: var(--fg); }
+.tspeed { font-family: var(--font-display); font-size: clamp(48px, 9vmin, 90px); font-weight: 700; line-height: 1; }
+.safety { font-size: 12px; color: var(--muted); border-left: 3px solid var(--bad); padding-left: 10px; }
+.chart svg { width: 100%; height: 200px; display: block; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.form-grid label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.form-grid input, .form-grid select, .sheet select, .sheet input[type="number"], .sheet input[type="date"], .sheet input[type="text"], .sheet input[type="url"] {
+  height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); padding: 0 12px; min-width: 0; width: 100%; color: var(--fg);
+}
+.form-grid .wide { grid-column: 1 / -1; }
+.check, .form-grid label.check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--fg) !important; }
+.check input { width: 18px !important; height: 18px !important; accent-color: var(--a2); }
+.presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.presets button { display: grid; justify-items: center; gap: 6px; padding: 12px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; font-size: 13px; font-weight: 600; }
+.presets button svg, .dock-add svg { width: 24px; height: 24px; stroke: var(--a2-soft); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.presets button:hover { border-color: var(--a2); }
+.app-link.held { outline: 2px solid var(--a2); }
+.dock-add { opacity: 0.75; }
+.set-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 899px) {
+  .app.drive { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "speed" "trip" "music"; }
+  .sheet .split { grid-template-columns: minmax(0, 1fr); }
+  .timer-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .presets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .form-grid, .set-grid { grid-template-columns: 1fr; }
+  .tsteps { grid-template-columns: 1fr; }
+  .bars { height: 150px; }
+  .periodbar .seg { margin-left: 0; }
+}
 </style>
 </head>
 <body>
@@ -378,6 +488,8 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
   <header class="top">
     <div class="brand"><span>AURA</span><span class="d">DRIVE</span></div>
     <div class="chips">
+      <span class="chip" id="aqiChip" hidden><span id="aqiText"></span></span>
+      <button class="iconbtn" id="driveExit" type="button" hidden>Exit drive mode</button>
       <span class="chip demo" id="gpsChip"><span class="dot"></span><span id="gpsText">Demo · no GPS</span></span>
       <span class="chip" id="batteryChip" hidden><span id="batteryText"></span></span>
       <button class="iconbtn" id="fullBtn" type="button" aria-label="Full screen">
@@ -423,18 +535,23 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
         <div class="sub" id="wxSub">Feels 31° · Wind 9 km/h</div>
       </div>
     </div>
+    <div class="wxnext" id="wxNext" hidden></div>
     <div class="note" id="wxNote">Sample weather. Live weather appears once GPS is on.</div>
   </section>
 
   <section class="panel trip" aria-label="Trip">
-    <div class="label"><span>This trip</span><span class="tag" id="tripTag">DEMO</span></div>
+    <div class="label"><span>This trip · <button class="linkish" type="button" id="tripsLink">Trips ›</button></span><span><span class="tripon" id="tripOn" hidden>TRIP ON</span><span class="tag" id="tripTag">DEMO</span></span></div>
     <div class="stats">
       <div class="stat"><div class="k">Distance</div><div class="v num" id="tDist">0.0<small>km</small></div></div>
       <div class="stat"><div class="k">Driving time</div><div class="v num" id="tTime">0:00</div></div>
       <div class="stat"><div class="k">Average</div><div class="v num" id="tAvg">0<small>km/h</small></div></div>
       <div class="stat"><div class="k">Top speed</div><div class="v num" id="tMax">0<small>km/h</small></div></div>
     </div>
-    <button class="iconbtn reset" type="button" id="tripReset">Reset trip</button>
+    <div class="tripfoot">
+      <span class="pill" id="todayPill">Today <b>0.0 km</b></span>
+      <span class="pill" id="svcPill" hidden></span>
+      <button class="iconbtn reset" type="button" id="tripReset">Reset trip</button>
+    </div>
   </section>
 
   <section class="panel compass" aria-label="Heading">
@@ -506,6 +623,18 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
     <button class="app-link" type="button" id="dockRadio">
       <svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="1"/><path d="M6 9 17 4"/><circle cx="8.5" cy="14.5" r="2.5"/><path d="M14 13h4M14 16h4"/></svg>Radio
     </button>
+    <button class="app-link" type="button" id="dockDrive">
+      <svg viewBox="0 0 24 24"><path d="M4.5 16a8 8 0 1 1 15 0"/><path d="m12 13 4-4"/><circle cx="12" cy="13" r="1.4"/></svg>Drive mode
+    </button>
+    <button class="app-link" type="button" id="dockTimer">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 13V9.5M10 3h4M18.5 6.5l1.5-1.5"/></svg>Test runs
+    </button>
+    <button class="app-link" type="button" id="dockTrips">
+      <svg viewBox="0 0 24 24"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></svg>Trips
+    </button>
+    <button class="app-link" type="button" id="dockEnergy">
+      <svg viewBox="0 0 24 24"><rect x="5" y="4" width="10" height="16" rx="2"/><path d="m11 8-3 4h4l-3 4"/><path d="M15 10h2a2 2 0 0 1 2 2v3"/></svg><span id="dockEnergyLabel">Charging</span>
+    </button>
     <button class="app-link" type="button" data-app="movies" hidden>
       <svg viewBox="0 0 24 24"><path d="M4 10h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 10 3.3 6.2 19 3.5l.7 3.8z"/><path d="M10.5 12.5 14.5 15l-4 2.5z"/></svg>Movies<span class="cnt" id="cMov"></span>
     </button>
@@ -521,24 +650,7 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
     <button class="app-link" type="button" data-app="browser" hidden>
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18"/></svg>Browser
     </button>
-    <a class="app-link" href="https://m.youtube.com" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5 15 12l-4.5 2.5z"/></svg>YouTube
-    </a>
-    <a class="app-link" href="https://www.google.com/maps" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Maps
-    </a>
-    <a class="app-link" href="https://music.youtube.com" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10.5 9.5 14.5 12l-4 2.5z"/></svg>YT Music
-    </a>
-    <a class="app-link" href="https://news.google.com" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/></svg>News
-    </a>
-    <a class="app-link" href="https://www.google.com/search?q=petrol+pump+near+me" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M4 20h11M7 8h5"/><path d="M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>Fuel nearby
-    </a>
-    <a class="app-link" href="https://www.google.com/search?q=ev+charging+near+me" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><rect x="5" y="4" width="10" height="16" rx="2"/><path d="m11 8-3 4h4l-3 4"/><path d="M15 10h2a2 2 0 0 1 2 2v3"/></svg>EV charge
-    </a>
+    <span id="dockLinks" style="display:contents"></span>
   </nav>
 </main>
 
@@ -602,6 +714,58 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
       <div class="hint">The dial turns red above this speed.</div>
     </div>
 
+
+    <div class="field">
+      <div class="k">Weather card also shows</div>
+      <div class="seg" role="group" aria-label="Weather card extra">
+        <button type="button" data-extra="sun" aria-pressed="true">Sunrise &amp; sunset</button>
+        <button type="button" data-extra="prayer" aria-pressed="false">Prayer times</button>
+        <button type="button" data-extra="none" aria-pressed="false">Nothing</button>
+      </div>
+      <div class="set-grid" id="prayerOpts" hidden>
+        <label class="hint">Calculation method
+          <select id="prMethod">
+            <option value="karachi">University of Islamic Sciences, Karachi (India, Pakistan)</option>
+            <option value="mwl">Muslim World League</option>
+            <option value="isna">ISNA (North America)</option>
+            <option value="egypt">Egyptian General Authority</option>
+            <option value="makkah">Umm al-Qura, Makkah</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="prHanafi" checked> Hanafi Asr (later Asr time)</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="k">Drive mode</div>
+      <div class="seg" role="group" aria-label="Open drive mode by itself">
+        <button type="button" data-auto="0" aria-pressed="false">Only when I tap it</button>
+        <button type="button" data-auto="20" aria-pressed="true">Above 20 km/h</button>
+        <button type="button" data-auto="40" aria-pressed="false">Above 40 km/h</button>
+      </div>
+      <div class="hint">Drive mode shows one big dial and your trip. It closes by itself a minute after you park.</div>
+    </div>
+
+    <div class="field">
+      <div class="k">Your car</div>
+      <form class="form-grid" id="carForm">
+        <label>Runs on
+          <select id="carType">
+            <option value="ev">Electric (kWh)</option>
+            <option value="petrol">Petrol (litres)</option>
+            <option value="diesel">Diesel (litres)</option>
+            <option value="cng">CNG (kg)</option>
+          </select>
+        </label>
+        <label>Odometer now (km)<input type="number" id="carOdo" min="0" step="1" inputmode="numeric"></label>
+        <label>Next service at (km)<input type="number" id="svcKm" min="0" step="100" inputmode="numeric"></label>
+        <label>Next service date<input type="date" id="svcDate"></label>
+        <button class="btn wide" type="submit">Save car details</button>
+      </form>
+      <div class="msg" id="carMsg"></div>
+      <div class="hint">The odometer moves on by itself with the km you drive while the dashboard is open. The service reminder turns amber a week (or 500 km) before it's due, and red once it's overdue.</div>
+    </div>
+
     <div class="field">
       <div class="k">Music</div>
       <div class="row">
@@ -646,6 +810,206 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
       <div class="msg" id="radioMsg"></div>
       <div class="hint">Use a direct audio stream link (often ending in .mp3, .aac or /stream). Only https links play.</div>
     </div>
+  </div>
+</div>
+
+
+<!-- Trip history -->
+<div class="sheet-wrap" id="tripsSheet" hidden>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="tripsTitle">
+    <div class="sheet-head">
+      <h2 id="tripsTitle">Trips</h2>
+      <button class="iconbtn" type="button" data-close>Done</button>
+    </div>
+    <div class="periodbar">
+      <button class="navbtn" type="button" id="tpPrev" aria-label="Earlier">‹</button>
+      <div class="when"><b id="tpWhen">This week</b><span id="tpRange"></span></div>
+      <button class="navbtn" type="button" id="tpNext" aria-label="Later">›</button>
+      <div class="seg" role="group" aria-label="Show by">
+        <button type="button" data-span="week" aria-pressed="true">Week</button>
+        <button type="button" data-span="month" aria-pressed="false">Month</button>
+        <button type="button" data-span="year" aria-pressed="false">Year</button>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <div class="label"><span>Km each <span id="tpUnit">day</span></span></div>
+        <div class="bars" id="tpBars"></div>
+      </div>
+      <div class="card">
+        <div class="big" id="tpTotal">0<small>km</small></div>
+        <div class="hint" id="tpCount" style="margin-top:6px">No drives yet</div>
+        <span class="good-pill" id="tpGoing" hidden>Still going</span>
+        <div style="margin-top:10px">
+          <div class="kv"><span id="tpBusyK">Busiest day</span><span id="tpBusy">–</span></div>
+          <div class="kv"><span id="tpQuietK">Quietest day</span><span id="tpQuiet">–</span></div>
+          <div class="kv"><span>Longest drive</span><span id="tpLong">–</span></div>
+          <div class="kv"><span>Days driven</span><span id="tpDays">–</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <div class="k">Drives · tap one to replay it on the map</div>
+      <div class="list trips-list" id="tpList"></div>
+      <div class="hint">Trips record by themselves: one starts when you drive off and ends 5 minutes after you park. They're saved on this device only. The dashboard has to stay open while you drive.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Route replay -->
+<div class="sheet-wrap" id="replaySheet" hidden>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="replayTitle">
+    <div class="sheet-head">
+      <h2 id="replayTitle">Route replay</h2>
+      <div class="row">
+        <button class="iconbtn" type="button" id="rpBack">‹ Trips</button>
+        <button class="iconbtn" type="button" data-close>Done</button>
+      </div>
+    </div>
+    <div class="split">
+      <div class="replay">
+        <canvas id="rpCanvas" aria-label="Map of the drive"></canvas>
+        <div class="ctrls">
+          <button class="ctl play" type="button" id="rpPlay" aria-label="Play"><svg viewBox="0 0 24 24" id="rpPlayIcon"><path d="M8 5v14l11-7z"/></svg></button>
+          <input type="range" id="rpSeek" min="0" max="1000" value="0" aria-label="Position in the drive">
+          <button class="btn ghost" type="button" id="rpSpeed">8×</button>
+        </div>
+        <div class="hint" id="rpAt" style="margin-top:6px"></div>
+      </div>
+      <div class="card">
+        <div class="hint" id="rpWhen"></div>
+        <div style="margin-top:6px">
+          <div class="kv"><span>Distance</span><span id="rpDist">–</span></div>
+          <div class="kv"><span>Driving time</span><span id="rpTime">–</span></div>
+          <div class="kv"><span>Average</span><span id="rpAvg">–</span></div>
+          <div class="kv"><span>Top speed</span><span id="rpMax">–</span></div>
+          <div class="kv"><span>Speed now</span><span id="rpNow">–</span></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <a class="btn ghost" id="rpMaps" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open in Google Maps</a>
+          <button class="btn ghost" type="button" id="rpDelete">Delete drive</button>
+        </div>
+        <div class="msg" id="rpMsg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Test runs -->
+<div class="sheet-wrap" id="timerSheet" hidden>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="timerTitle">
+    <div class="sheet-head">
+      <div>
+        <h2 id="timerTitle">Test runs</h2>
+        <div class="hint">Performance timer, like a Dragy. Pick a test, then just drive.</div>
+      </div>
+      <div class="row">
+        <span class="chip" id="trGps"><span class="dot"></span><span id="trGpsText">GPS</span></span>
+        <button class="iconbtn" type="button" data-close>Done</button>
+      </div>
+    </div>
+    <div class="timer-tabs" role="group" aria-label="Test">
+      <button type="button" data-test="0-100" aria-pressed="true"><b>0–100</b><span>From a stop to 100 km/h</span></button>
+      <button type="button" data-test="60-100" aria-pressed="false"><b>60–100</b><span>Overtaking pull</span></button>
+      <button type="button" data-test="100-0" aria-pressed="false"><b>100–0</b><span>Braking distance</span></button>
+      <button type="button" data-test="400m" aria-pressed="false"><b>400 m</b><span>Quarter-mile drag</span></button>
+    </div>
+    <div class="split">
+      <div class="card tspeed-card">
+        <div class="label" style="justify-content:center"><span>Speed</span></div>
+        <div class="tspeed num" id="trSpeed">0</div>
+        <div class="hint">km/h</div>
+      </div>
+      <div class="card">
+        <div class="label"><span id="trLabel">Timing 0–100</span><span id="trState"></span></div>
+        <div class="tbig" id="trTime">0.00</div>
+        <div class="tsteps" id="trSteps"></div>
+        <div class="hint" id="trExtra" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <div class="kv"><span id="trBestK">Your best</span><span id="trBest">–</span></div>
+        <div class="kv"><span>Last runs</span><span id="trLast">–</span></div>
+        <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" id="trClear">Clear this test's times</button></div>
+      </div>
+      <div class="safety">No start button: the timer arms itself and starts the moment you move. Timing comes from GPS, so it can be a few tenths out. Only on a safe, empty, closed road, never in traffic, and within the law.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Charging / fuel -->
+<div class="sheet-wrap" id="energySheet" hidden>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="energyTitle">
+    <div class="sheet-head">
+      <h2 id="energyTitle">Charging</h2>
+      <button class="iconbtn" type="button" data-close>Done</button>
+    </div>
+    <div class="periodbar">
+      <button class="navbtn" type="button" id="enPrev" aria-label="Earlier month">‹</button>
+      <div class="when"><b id="enWhen">This month</b><span id="enRange"></span></div>
+      <button class="navbtn" type="button" id="enNext" aria-label="Later month">›</button>
+    </div>
+    <div class="split">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:flex-start">
+          <div>
+            <div class="big" id="enLast">–</div>
+            <div class="hint" id="enLastSub">Add two full charges to see your efficiency.</div>
+          </div>
+          <span class="good-pill" id="enAvg" hidden></span>
+        </div>
+        <div class="label" style="margin-top:10px"><span id="enChartK">Km per kWh, each full charge</span></div>
+        <div class="chart" id="enChart"></div>
+        <div class="set-grid" style="margin-top:6px;grid-template-columns:repeat(4,minmax(0,1fr))">
+          <div><div class="hint" id="enCostK">Cost</div><b id="enCost">–</b></div>
+          <div><div class="hint" id="enAmtK">kWh</div><b id="enAmt">–</b></div>
+          <div><div class="hint">Per km</div><b id="enPerKm">–</b></div>
+          <div><div class="hint" id="enCountK">Charges</div><b id="enCount">–</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <form id="enForm" class="form-grid">
+          <label>Date<input type="date" id="enDate" required></label>
+          <label>Odometer (km)<input type="number" id="enOdo" min="0" step="1" inputmode="numeric" required></label>
+          <label><span id="enAmtLabel">kWh added</span><input type="number" id="enAmount" min="0.1" step="0.1" inputmode="decimal" required></label>
+          <label>Cost (₹)<input type="number" id="enPrice" min="0" step="1" inputmode="decimal"></label>
+          <label class="check wide"><input type="checkbox" id="enFull" checked> <span id="enFullLabel">Charged to 100%</span></label>
+          <button class="btn wide" type="submit" id="enAdd">+ Add charge</button>
+        </form>
+        <div class="msg" id="enMsg"></div>
+        <div class="k" style="margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)" id="enListK">Charges this month</div>
+        <div class="list" id="enList" style="margin-top:6px"></div>
+      </div>
+    </div>
+    <div class="hint">Efficiency is worked out between two full charges (or full tanks): the km driven, divided by everything you added in between. Change the car type in Settings.</div>
+  </div>
+</div>
+
+<!-- Change a dock button -->
+<div class="sheet-wrap" id="btnSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="btnTitle">
+    <div class="sheet-head">
+      <h2 id="btnTitle">Change button</h2>
+      <button class="iconbtn" type="button" data-close>Cancel</button>
+    </div>
+    <div class="field">
+      <div class="k">Pick an app</div>
+      <div class="presets" id="btnPresets"></div>
+    </div>
+    <form class="field" id="btnForm">
+      <div class="k">Or your own link</div>
+      <div class="form-grid">
+        <label>Name<input type="text" id="btnName" maxlength="16" required></label>
+        <label>Link<input type="url" id="btnUrl" placeholder="https://…" required></label>
+      </div>
+      <div class="row">
+        <button class="btn" type="submit">Save</button>
+        <button class="btn ghost" type="button" id="btnRemove">Remove this button</button>
+        <button class="btn ghost" type="button" id="btnReset">Reset all buttons</button>
+      </div>
+    </form>
+    <div class="hint">Tip: hold any web button on the dock to change it.</div>
   </div>
 </div>
 
@@ -871,13 +1235,13 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
   function renderTrip() {
     const t = s.live ? s.trip : s.demoTrip;
     $("tDist").innerHTML = `${t.dist.toFixed(1)}<small>km</small>`;
-    $("tTime").textContent = fmtTrip(t.moving);
+    $("tTime").textContent = t.moving >= 3600 ? fmtTrip(t.moving) : fmtClock(t.moving);
     const avg = t.moving > 30 ? t.dist / (t.moving / 3600) : 0;
     $("tAvg").innerHTML = `${Math.round(avg)}<small>km/h</small>`;
     $("tMax").innerHTML = `${Math.round(t.max)}<small>km/h</small>`;
   }
   $("tripReset").addEventListener("click", () => {
-    if (s.live) { s.trip = { dist: 0, moving: 0, max: 0 }; store.set("trip", s.trip); }
+    if (s.live) { endTrip(); s.trip = { dist: 0, moving: 0, max: 0 }; store.set("trip", s.trip); }
     else { s.demoTrip = { dist: 0, moving: 0, max: 0 }; }
     renderTrip();
   });
@@ -901,11 +1265,12 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
     const now = pos.timestamp || Date.now();
     const fix = { lat: c.latitude, lon: c.longitude, t: now };
     let kmh = (typeof c.speed === "number" && !isNaN(c.speed)) ? c.speed * 3.6 : null;
+    let counted = 0;
     if (s.last && now > s.last.t) {
       const dKm = haversineKm(s.last, fix);
       const dt = (now - s.last.t) / 1000;
       if (kmh === null) kmh = dt > 0 ? (dKm / dt) * 3600 : 0;
-      if ((c.accuracy || 99) < 40 && kmh > 3 && dt < 30) { s.trip.dist += dKm; s.trip.moving += dt; }
+      if ((c.accuracy || 99) < 40 && kmh > 3 && dt < 30) { s.trip.dist += dKm; s.trip.moving += dt; counted = dKm; }
     }
     kmh = Math.max(0, kmh || 0);
     s.trip.max = Math.max(s.trip.max, kmh);
@@ -916,6 +1281,7 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
     if (!s.live) setMode(true, "Live GPS");
     renderTrip();
     $("hHint").textContent = kmh > 3 ? "Direction your car is heading." : "Start moving to update the heading.";
+    afterFix(fix, kmh, counted, c);
     maybeWeather();
   }
   function onGpsError(err) {
@@ -1315,6 +1681,846 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
     requestAnimationFrame(frame);
   }
 
+
+  // =====================================================================
+  // Added: air quality, sun & prayer times, smart trips, trip history,
+  // route replay, drive mode, test runs, charging/fuel log, service
+  // reminder, and dock buttons you can change.
+  // =====================================================================
+  const DAY = 86400000;
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const fmtHM = (d) => settings.clock24
+    ? d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false })
+    : d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true }).replace(/\s?([ap])\.?\s?m\.?/i, (_, a) => " " + a.toUpperCase() + "M");
+  const fmtIn = (ms) => { const m = Math.max(0, Math.round(ms / 60000)); const h = Math.floor(m / 60); return h ? `${h}h ${m % 60}m` : `${m}m`; };
+  const fmtDur = (sec) => { const m = Math.round((sec || 0) / 60); const h = Math.floor(m / 60); return h ? `${h} h ${m % 60} min` : `${m} min`; };
+  const kmTxt = (x) => (x >= 100 ? Math.round(x).toLocaleString("en-IN") : (x || 0).toFixed(1)) + " km";
+  const ymd = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  const inr = (x) => "₹" + Math.round(x || 0).toLocaleString("en-IN");
+  const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const MONTH_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+  Object.assign(settings, {
+    extra: store.get("wxExtra", "sun"),          // sun | prayer | none
+    prMethod: store.get("prMethod", "karachi"),
+    prHanafi: store.get("prHanafi", true),
+    driveAuto: store.get("driveAuto", 20),       // 0 = only by hand
+  });
+  const car = Object.assign({ type: "ev", odo: 0, svcKm: null, svcDate: "" }, store.get("car", {}));
+  let carSaveTimer = 0;
+  const saveCarSoon = () => { clearTimeout(carSaveTimer); carSaveTimer = setTimeout(() => store.set("car", car), 4000); };
+
+  // ---------- Every sheet: Done / Cancel buttons, tap outside, Escape, Android Back ----------
+  const allSheets = () => [...document.querySelectorAll(".sheet-wrap")];
+  allSheets().forEach((w) => {
+    w.addEventListener("click", (e) => { if (e.target === w) { w.hidden = true; onSheetClosed(w.id); } });
+    w.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => { w.hidden = true; onSheetClosed(w.id); }));
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") allSheets().forEach((w) => { if (!w.hidden) { w.hidden = true; onSheetClosed(w.id); } }); });
+  function onSheetClosed(id) {
+    if (id === "replaySheet") stopReplay();
+    if (id === "timerSheet") stopTimerLoop();
+  }
+
+  // ---------- Sun and prayer times (worked out on the device, no internet needed) ----------
+  const PR_METHODS = { karachi: { f: 18, i: 18 }, mwl: { f: 18, i: 17 }, isna: { f: 15, i: 15 }, egypt: { f: 19.5, i: 17.5 }, makkah: { f: 18.5, iMin: 90 } };
+  const dtr = (d) => d * Math.PI / 180, rtd = (r) => r * 180 / Math.PI;
+  const fixA = (a) => a - 360 * Math.floor(a / 360);
+  const fixH = (h) => h - 24 * Math.floor(h / 24);
+  function julian(y, m, d) {
+    if (m <= 2) { y -= 1; m += 12; }
+    const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+  }
+  function sunPos(jd) {
+    const D = jd - 2451545.0;
+    const g = fixA(357.529 + 0.98560028 * D), q = fixA(280.459 + 0.98564736 * D);
+    const L = fixA(q + 1.915 * Math.sin(dtr(g)) + 0.020 * Math.sin(dtr(2 * g)));
+    const e = 23.439 - 0.00000036 * D;
+    const RA = rtd(Math.atan2(Math.cos(dtr(e)) * Math.sin(dtr(L)), Math.cos(dtr(L)))) / 15;
+    return { decl: rtd(Math.asin(Math.sin(dtr(e)) * Math.sin(dtr(L)))), eqt: q / 15 - fixH(RA) };
+  }
+  function dayTimes(day, lat, lon) {
+    const jd = julian(day.getFullYear(), day.getMonth() + 1, day.getDate()) - lon / (15 * 24);
+    const midDay = (t) => fixH(12 - sunPos(jd + t).eqt);
+    const angleTime = (angle, t, ccw) => {
+      const { decl } = sunPos(jd + t);
+      const c = (-Math.sin(dtr(angle)) - Math.sin(dtr(decl)) * Math.sin(dtr(lat))) / (Math.cos(dtr(decl)) * Math.cos(dtr(lat)));
+      if (c < -1 || c > 1) return NaN;
+      const T = rtd(Math.acos(c)) / 15;
+      return midDay(t) + (ccw ? -T : T);
+    };
+    const asrTime = (factor, t) => {
+      const { decl } = sunPos(jd + t);
+      return angleTime(-rtd(Math.atan(1 / (factor + Math.tan(dtr(Math.abs(lat - decl)))))), t, false);
+    };
+    const m = PR_METHODS[settings.prMethod] || PR_METHODS.karachi;
+    const h = {
+      fajr: angleTime(m.f, 5 / 24, true), sunrise: angleTime(0.833, 6 / 24, true), dhuhr: midDay(12 / 24),
+      asr: asrTime(settings.prHanafi ? 2 : 1, 13 / 24), sunset: angleTime(0.833, 18 / 24, false),
+    };
+    h.maghrib = h.sunset;
+    h.isha = m.iMin ? h.maghrib + m.iMin / 60 : angleTime(m.i, 18 / 24, false);
+    const base = Date.UTC(day.getFullYear(), day.getMonth(), day.getDate());
+    const out = {};
+    for (const k in h) if (!isNaN(h[k])) out[k] = new Date(base + (h[k] - lon / 15) * 3600000);
+    return out;
+  }
+  const PRAYER_NAMES = { fajr: "Fajr", dhuhr: "Dhuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha" };
+  function renderNext() {
+    const box = $("wxNext");
+    const where = s.coords || store.get("coords", null);
+    if (settings.extra === "none" || !where) { box.hidden = true; return; }
+    const now = new Date();
+    const names = settings.extra === "prayer" ? Object.keys(PRAYER_NAMES) : ["sunrise", "sunset"];
+    let next = null;
+    for (const add of [0, 1]) {
+      const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + add);
+      const t = dayTimes(day, where.lat, where.lon);
+      for (const n of names) if (t[n] && t[n] > now && (!next || t[n] < next.at)) next = { n, at: t[n] };
+      if (next) break;
+    }
+    if (!next) { box.hidden = true; return; }
+    box.hidden = false;
+    const label = settings.extra === "prayer" ? "Next prayer" : (next.n === "sunrise" ? "Sunrise" : "Sunset");
+    const name = settings.extra === "prayer" ? PRAYER_NAMES[next.n] + " " : "";
+    box.innerHTML = `<span class="k">${label}</span><b>${name}${fmtHM(next.at)}</b><span class="in">· in ${fmtIn(next.at - now)}</span>`;
+  }
+  setInterval(renderNext, 30000);
+
+  // ---------- Air quality (Open-Meteo, no key needed) ----------
+  let airAt = 0;
+  async function maybeAir() {
+    if (!s.coords || Date.now() - airAt < 30 * 60 * 1000) return;
+    airAt = Date.now();
+    try {
+      const u = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${s.coords.lat.toFixed(3)}&longitude=${s.coords.lon.toFixed(3)}&current=us_aqi,pm2_5`;
+      const r = await fetch(u);
+      if (!r.ok) throw new Error(String(r.status));
+      const cur = (await r.json()).current || {};
+      showAir(cur.us_aqi, cur.pm2_5);
+    } catch { /* stays hidden; tries again in 30 minutes */ }
+  }
+  function showAir(aqi, pm) {
+    if (typeof aqi !== "number") return;
+    const v = Math.round(aqi);
+    const lv = v <= 50 ? ["Good", "aqi-good"] : v <= 100 ? ["Moderate", "aqi-mid"] : v <= 150 ? ["Poor for some", "aqi-bad"]
+      : v <= 200 ? ["Unhealthy", "aqi-bad"] : v <= 300 ? ["Very unhealthy", "aqi-severe"] : ["Hazardous", "aqi-severe"];
+    const chip = $("aqiChip");
+    chip.hidden = false;
+    chip.className = "chip " + lv[1];
+    $("aqiText").textContent = `${v > 150 ? "Smog" : "Air"} · AQI ${v}`;
+    chip.title = `${lv[0]} air (US AQI ${v}${typeof pm === "number" ? `, PM2.5 ${Math.round(pm)} µg/m³` : ""})`;
+  }
+
+  // ---------- Trip storage (IndexedDB on this device) ----------
+  const tdb = (() => {
+    let p = null;
+    const open = () => p || (p = new Promise((res, rej) => {
+      const r = indexedDB.open("auradash-trips", 1);
+      r.onupgradeneeded = () => { const d = r.result; d.createObjectStore("trips", { keyPath: "id" }); d.createObjectStore("routes", { keyPath: "id" }); };
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    }));
+    async function tx(name, mode, fn) {
+      const d = await open();
+      return new Promise((res, rej) => {
+        const t = d.transaction(name, mode);
+        let out;
+        const r = fn(t.objectStore(name));
+        if (r) r.onsuccess = () => { out = r.result; };
+        t.oncomplete = () => res(out);
+        t.onerror = () => rej(t.error);
+        t.onabort = () => rej(t.error);
+      });
+    }
+    return {
+      all: () => tx("trips", "readonly", (st) => st.getAll()),
+      put: (name, v) => tx(name, "readwrite", (st) => st.put(v)),
+      get: (name, id) => tx(name, "readonly", (st) => st.get(id)),
+      del: async (id) => { await tx("trips", "readwrite", (st) => st.delete(id)); await tx("routes", "readwrite", (st) => st.delete(id)); },
+    };
+  })();
+  let tripsCache = [];
+  tdb.all().then((list) => { tripsCache = list || []; renderTripExtras(); }).catch(() => {});
+
+  // ---------- Smart trips: start when you drive off, end 5 minutes after you park ----------
+  const TRIP_END_MS = 5 * 60 * 1000, START_KMH = 8;
+  let active = store.get("activeTrip", null);   // { id, start, lastMove, pts: [[lat, lon, t, kmh]] }
+  let activeSaveAt = 0;
+  function startTrip(now, kmh, counted, fix) {
+    active = { id: "t" + now, start: now, lastMove: now, pts: [[+fix.lat.toFixed(6), +fix.lon.toFixed(6), now, Math.round(kmh)]] };
+    s.trip = { dist: counted || 0, moving: 0, max: kmh };
+    store.set("trip", s.trip);
+    store.set("activeTrip", active);
+  }
+  function endTrip() {
+    const a = active;
+    if (!a) return;
+    const t = { ...s.trip };
+    active = null;
+    store.set("activeTrip", null);
+    renderTripExtras();
+    if (t.dist < 0.2 || a.pts.length < 2) return;   // too short to keep
+    const first = a.pts[0], last = a.pts[a.pts.length - 1];
+    const sum = { id: a.id, start: a.start, end: a.lastMove, dist: t.dist, moving: t.moving, max: t.max, from: [first[0], first[1]], to: [last[0], last[1]] };
+    tripsCache.push(sum);
+    renderTripExtras();
+    tdb.put("trips", sum).then(() => tdb.put("routes", { id: a.id, pts: a.pts })).catch(() => {});
+  }
+  setInterval(() => { if (active && Date.now() - active.lastMove > TRIP_END_MS) endTrip(); }, 15000);
+  if (active && Date.now() - active.lastMove > TRIP_END_MS) endTrip();
+
+  function afterFix(fix, kmh, counted, c) {
+    const now = fix.t;
+    s.acc = c.accuracy;
+    if (counted) { car.odo += counted; saveCarSoon(); }
+    if (!active && kmh >= START_KMH) startTrip(now, kmh, counted, fix);
+    if (active) {
+      if (kmh >= 3) active.lastMove = now;
+      const lp = active.pts[active.pts.length - 1];
+      if ((c.accuracy || 99) < 50 && (!lp || haversineKm({ lat: lp[0], lon: lp[1] }, fix) > 0.025 || now - lp[2] > 15000)) {
+        active.pts.push([+fix.lat.toFixed(6), +fix.lon.toFixed(6), now, Math.round(kmh)]);
+      }
+      if (now - activeSaveAt > 10000) { activeSaveAt = now; store.set("activeTrip", active); }
+    }
+    if (now - (store.get("coordsAt", 0)) > 5 * 60 * 1000) { store.set("coords", { lat: fix.lat, lon: fix.lon }); store.set("coordsAt", now); }
+    driveOnFix(kmh);
+    timerOnFix(fix, kmh, c);
+    maybeAir();
+    renderTripExtras();
+    if (!renderNext.done) { renderNext.done = true; renderNext(); }
+  }
+
+  // Trip panel: TRIP ON, today's km, service reminder
+  function todayKm() {
+    const t0 = startOfDay(new Date()).getTime();
+    return tripsCache.filter((t) => t.start >= t0).reduce((a, t) => a + t.dist, 0) + (active ? s.trip.dist : 0);
+  }
+  function serviceState() {
+    const left = car.svcKm ? car.svcKm - car.odo : null;
+    const days = car.svcDate ? Math.ceil((new Date(car.svcDate + "T00:00") - startOfDay(new Date())) / DAY) : null;
+    if (left === null && days === null) return null;
+    const over = (left !== null && left <= 0) || (days !== null && days < 0);
+    const warn = !over && ((left !== null && left <= 500) || (days !== null && days <= 7));
+    let txt;
+    if (over) {
+      const bits = [];
+      if (left !== null && left <= 0) bits.push(`${Math.round(-left).toLocaleString("en-IN")} km`);
+      if (days !== null && days < 0) bits.push(`${-days} day${days === -1 ? "" : "s"}`);
+      txt = `Service overdue <b>${bits.join(" · ")}</b>`;
+    } else {
+      const bits = [];
+      if (left !== null) bits.push(`${Math.round(left).toLocaleString("en-IN")} km`);
+      if (days !== null) bits.push(days === 0 ? "today" : `${days} day${days === 1 ? "" : "s"}`);
+      txt = `Service in <b>${bits.join(" · ")}</b>`;
+    }
+    return { txt, cls: over ? "over" : warn ? "warn" : "" };
+  }
+  function renderTripExtras() {
+    $("tripOn").hidden = !active || !s.live;
+    $("todayPill").innerHTML = `Today <b>${kmTxt(todayKm())}</b>`;
+    const sv = serviceState();
+    const pill = $("svcPill");
+    pill.hidden = !sv;
+    if (sv) { pill.innerHTML = sv.txt; pill.className = "pill " + sv.cls; }
+  }
+
+  // ---------- Drive mode ----------
+  let driveOn = false, driveAuto = false, parkedSince = 0, driveDismissed = false;
+  function setDrive(on, auto) {
+    driveOn = on;
+    driveAuto = on && !!auto;
+    parkedSince = 0;
+    $("app").classList.toggle("drive", on);
+    $("driveExit").hidden = !on;
+    requestAnimationFrame(drawDial);
+  }
+  function driveOnFix(kmh) {
+    if (kmh < 3) driveDismissed = false;
+    const th = settings.driveAuto;
+    if (!driveOn && th > 0 && kmh >= th && !driveDismissed) setDrive(true, true);
+    if (driveOn && driveAuto) {
+      if (kmh < 3) { if (!parkedSince) parkedSince = Date.now(); else if (Date.now() - parkedSince > 60000) setDrive(false); }
+      else parkedSince = 0;
+    }
+  }
+  $("driveExit").addEventListener("click", () => { if (s.live && s.target >= 3) driveDismissed = true; setDrive(false); });
+
+  // ---------- Test runs (0–100, 60–100, 100–0, 400 m) ----------
+  const TESTS = {
+    "0-100": { label: "0–100", steps: ["1  Stop the car", "2  READY: launch when you like", "3  Timer stops at 100"] },
+    "60-100": { label: "60–100", steps: ["1  Cruise below 60", "2  READY: accelerate hard", "3  Timer runs 60 → 100"] },
+    "100-0": { label: "100–0", steps: ["1  Get up to 100 km/h", "2  READY: brake when safe", "3  Stops when you stop"] },
+    "400m": { label: "400 m", steps: ["1  Stop the car", "2  READY: launch when you like", "3  Timer stops at 400 m"] },
+  };
+  let test = store.get("testSel", "0-100");
+  if (!TESTS[test]) test = "0-100";
+  const runs = store.get("runs", {});
+  const tr = { phase: "wait", t0: 0, prev: null, dist: 0, shown: 0, msg: "" };
+  let trLoop = 0, trDoneTimer = 0;
+  function trSet(phase, msg) { tr.phase = phase; tr.msg = msg || ""; if (phase !== "run") tr.dist = 0; renderTimer(); }
+  function trFinish(sec, extra) {
+    tr.phase = "done";
+    tr.shown = sec;
+    const list = runs[test] || (runs[test] = []);
+    list.push(Object.assign({ s: +sec.toFixed(2), at: Date.now() }, extra));
+    if (list.length > 20) list.splice(0, list.length - 20);
+    store.set("runs", runs);
+    tr.msg = test === "100-0" ? `Stopped in ${Math.round(extra.m)} m` : test === "400m" ? `Crossed 400 m at ${Math.round(extra.v)} km/h` : "Done!";
+    renderTimer();
+    clearTimeout(trDoneTimer);
+    trDoneTimer = setTimeout(() => { if (tr.phase === "done") trSet("wait"); }, 6000);
+  }
+  function timerOnFix(fix, kmh, c) {
+    if ($("timerSheet").hidden) { tr.prev = null; return; }
+    $("trSpeed").textContent = Math.round(kmh);
+    renderTrGps(c.accuracy);
+    const p = tr.prev, cur = { t: fix.t, v: kmh, lat: fix.lat, lon: fix.lon };
+    tr.prev = cur;
+    if (!p || tr.phase === "done") return;
+    const cross = (target) => p.t + Math.max(0, Math.min(1, (target - p.v) / ((cur.v - p.v) || 1e-6))) * (cur.t - p.t);
+    const segKm = haversineKm(p, cur);
+    const elapsed = (cur.t - tr.t0) / 1000;
+    switch (test) {
+      case "0-100":
+      case "400m":
+        if (tr.phase === "wait") { if (kmh < 1.5) trSet("ready"); }
+        else if (tr.phase === "ready") { if (kmh >= 1.5) { tr.t0 = cross(0.5); tr.stopT = p.t; tr.first = cur; tr.dist = segKm * ((cur.t - tr.t0) / Math.max(1, cur.t - p.t)); trSet("run"); } }
+        else if (tr.phase === "run") {
+          // GPS reports once a second, so the launch happened somewhere between two reports.
+          // Work it out from how fast the speed was climbing over the first two moving reports.
+          if (tr.first && p === tr.first && cur.v > p.v) {
+            const rate = (cur.v - p.v) / (cur.t - p.t);
+            tr.t0 = Math.max(tr.stopT, Math.min(p.t, p.t - p.v / rate));
+            tr.first = null;
+          }
+          if (kmh < 1) return trSet("ready", "Stopped before the end. Ready again.");
+          if (elapsed > 60) return trSet("wait", "That took too long. Stop and try again.");
+          if (test === "0-100") { if (kmh >= 100) trFinish((cross(100) - tr.t0) / 1000, {}); }
+          else {
+            tr.dist += segKm;
+            if (tr.dist >= 0.4) {
+              const f = segKm > 0 ? Math.max(0, Math.min(1, (segKm - (tr.dist - 0.4)) / segKm)) : 1;
+              trFinish((p.t + f * (cur.t - p.t) - tr.t0) / 1000, { v: p.v + f * (cur.v - p.v) });
+            }
+          }
+        }
+        break;
+      case "60-100":
+        if (tr.phase === "wait") { if (kmh > 5 && kmh < 58) trSet("ready"); }
+        else if (tr.phase === "ready") { if (p.v < 60 && kmh >= 60) { tr.t0 = cross(60); trSet("run"); } }
+        else if (tr.phase === "run") {
+          if (kmh < 50) return trSet("ready", "Speed dropped. Ready again below 60.");
+          if (elapsed > 40) return trSet("wait", "That took too long. Try again.");
+          if (kmh >= 100) trFinish((cross(100) - tr.t0) / 1000, {});
+        }
+        break;
+      case "100-0":
+        if (tr.phase === "wait") { if (kmh >= 100) trSet("ready"); }
+        else if (tr.phase === "ready") { if (p.v >= 100 && kmh < 100) { tr.t0 = cross(100); tr.dist = segKm * ((cur.t - tr.t0) / Math.max(1, cur.t - p.t)); trSet("run"); } }
+        else if (tr.phase === "run") {
+          if (kmh > 100) return trSet("ready", "Back above 100. Ready again.");
+          if (elapsed > 25) return trSet("wait", "That took too long. Try again.");
+          tr.dist += segKm;
+          if (kmh < 1) trFinish((cross(0.5) - tr.t0) / 1000, { m: tr.dist * 1000 });
+        }
+        break;
+    }
+  }
+  function renderTrGps(acc) {
+    const chip = $("trGps");
+    if (!s.live) { chip.className = "chip demo"; $("trGpsText").textContent = "No live GPS"; return; }
+    const q = acc == null ? "searching" : acc <= 10 ? "good signal" : acc <= 25 ? "fair signal" : "weak signal";
+    chip.className = "chip " + (acc != null && acc <= 25 ? "live" : "demo");
+    $("trGpsText").textContent = "GPS · " + q;
+  }
+  function bestRun(list) {
+    if (!list || !list.length) return null;
+    return test === "100-0" ? list.reduce((a, b) => (b.m < a.m ? b : a)) : list.reduce((a, b) => (b.s < a.s ? b : a));
+  }
+  function runTxt(r) { return test === "100-0" ? `${Math.round(r.m)} m · ${r.s.toFixed(2)} s` : `${r.s.toFixed(2)} s`; }
+  function renderTimer() {
+    document.querySelectorAll("[data-test]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.test === test)));
+    const T = TESTS[test];
+    const stepIdx = tr.phase === "wait" ? 0 : tr.phase === "ready" ? 1 : 2;
+    $("trSteps").innerHTML = T.steps.map((x, i) => `<div class="${i === stepIdx ? "on" : ""}">${x}</div>`).join("");
+    $("trLabel").textContent = (tr.phase === "run" ? "GO! Timing " : "Timing ") + T.label;
+    $("trState").textContent = { wait: "", ready: "READY", run: "RUNNING", done: "FINISHED" }[tr.phase];
+    if (tr.phase !== "run") $("trTime").textContent = (tr.phase === "done" ? tr.shown : 0).toFixed(2);
+    $("trExtra").textContent = !s.live ? "Needs live GPS. Open this in the car with location on." : tr.msg;
+    const list = runs[test] || [];
+    const best = bestRun(list);
+    $("trBestK").textContent = `Your best ${T.label}`;
+    $("trBest").textContent = best ? runTxt(best) : "–";
+    $("trLast").textContent = list.length ? list.slice(-3).reverse().map((r) => (test === "100-0" ? Math.round(r.m) + " m" : r.s.toFixed(2))).join(" · ") : "–";
+  }
+  function startTimerLoop() {
+    stopTimerLoop();
+    trLoop = setInterval(() => {
+      if (tr.phase === "run") $("trTime").textContent = Math.max(0, (Date.now() - tr.t0) / 1000).toFixed(2);
+      if (!s.live) $("trSpeed").textContent = "–";
+    }, 50);
+  }
+  function stopTimerLoop() { clearInterval(trLoop); trLoop = 0; }
+  document.querySelectorAll("[data-test]").forEach((b) => b.addEventListener("click", () => {
+    test = b.dataset.test; store.set("testSel", test); tr.prev = null; trSet("wait");
+  }));
+  $("trClear").addEventListener("click", () => { runs[test] = []; store.set("runs", runs); renderTimer(); });
+  function openTimer() { tr.prev = null; trSet("wait"); renderTrGps(s.acc); openSheet("timerSheet"); startTimerLoop(); }
+
+  // ---------- Trip history ----------
+  const hist = { span: store.get("histSpan", "week"), off: 0 };
+  function period() {
+    const now = new Date();
+    let start, end, buckets = [];
+    if (hist.span === "week") {
+      const d = startOfDay(now);
+      const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7) + hist.off * 7);
+      start = mon; end = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 7);
+      for (let i = 0; i < 7; i++) { const a = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i); buckets.push({ a, b: new Date(a.getFullYear(), a.getMonth(), a.getDate() + 1), lab: DOW[i], name: `${DOW[i]} ${a.getDate()} ${MON[a.getMonth()]}` }); }
+    } else if (hist.span === "month") {
+      start = new Date(now.getFullYear(), now.getMonth() + hist.off, 1);
+      end = new Date(start.getFullYear(), start.getMonth() + 1, 1);
+      const n = Math.round((end - start) / DAY);
+      for (let i = 1; i <= n; i++) { const a = new Date(start.getFullYear(), start.getMonth(), i); buckets.push({ a, b: new Date(a.getFullYear(), a.getMonth(), i + 1), lab: i === 1 || i % 5 === 0 ? String(i) : "", name: `${i} ${MON[a.getMonth()]}` }); }
+    } else {
+      start = new Date(now.getFullYear() + hist.off, 0, 1);
+      end = new Date(start.getFullYear() + 1, 0, 1);
+      for (let i = 0; i < 12; i++) { const a = new Date(start.getFullYear(), i, 1); buckets.push({ a, b: new Date(start.getFullYear(), i + 1, 1), lab: MON[i][0], name: MONTH_FULL[i] }); }
+    }
+    return { start, end, buckets };
+  }
+  function allTrips() {
+    const list = tripsCache.slice();
+    if (active && s.trip.dist > 0) list.push({ id: "live", live: true, start: active.start, end: Date.now(), dist: s.trip.dist, moving: s.trip.moving, max: s.trip.max });
+    return list;
+  }
+  function renderHistory() {
+    const { start, end, buckets } = period();
+    const now = new Date();
+    const cur = hist.off === 0;
+    document.querySelectorAll("[data-span]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.span === hist.span)));
+    const unit = { week: "day", month: "day", year: "month" }[hist.span];
+    $("tpUnit").textContent = unit;
+    if (hist.span === "week") {
+      $("tpWhen").textContent = cur ? "This week" : hist.off === -1 ? "Last week" : `Week of ${start.getDate()} ${MON[start.getMonth()]}`;
+      const last = new Date(end - DAY);
+      $("tpRange").textContent = `${start.getDate()} ${MON[start.getMonth()]} – ${last.getDate()} ${MON[last.getMonth()]}`;
+    } else if (hist.span === "month") {
+      $("tpWhen").textContent = `${MONTH_FULL[start.getMonth()]} ${start.getFullYear()}`;
+      $("tpRange").textContent = cur ? "This month" : "";
+    } else {
+      $("tpWhen").textContent = String(start.getFullYear());
+      $("tpRange").textContent = "January – December";
+    }
+    $("tpNext").disabled = cur;
+    const trips = allTrips().filter((t) => t.start >= start.getTime() && t.start < end.getTime());
+    buckets.forEach((b) => { b.km = 0; b.n = 0; });
+    trips.forEach((t) => { const b = buckets.find((x) => t.start >= x.a.getTime() && t.start < x.b.getTime()); if (b) { b.km += t.dist; b.n++; } });
+    const max = Math.max(1, ...buckets.map((b) => b.km));
+    const showVals = buckets.length <= 12;
+    const nowB = buckets.find((b) => now >= b.a && now < b.b);
+    $("tpBars").innerHTML = buckets.map((b) => {
+      const h = b.km > 0 ? Math.max(4, (b.km / max) * 100) : 2;
+      const val = b.km > 0 && (showVals || b.km === max) ? `<em>${b.km >= 10 ? Math.round(b.km) : b.km.toFixed(1)}</em>` : "";
+      return `<div class="bar${b.km > 0 ? " has" : ""}${b === nowB ? " now" : ""}" title="${b.name}: ${b.km.toFixed(1)} km"><i style="height:${h}%">${val}</i><span>${b.lab}</span></div>`;
+    }).join("");
+    const total = trips.reduce((a, t) => a + t.dist, 0);
+    const moving = trips.reduce((a, t) => a + (t.moving || 0), 0);
+    $("tpTotal").innerHTML = `${total >= 100 ? Math.round(total).toLocaleString("en-IN") : total.toFixed(1)}<small>km</small>`;
+    $("tpCount").textContent = trips.length ? `${trips.length} drive${trips.length === 1 ? "" : "s"} · ${fmtDur(moving)} driving` : "No drives in this period";
+    $("tpGoing").hidden = !cur;
+    $("tpGoing").textContent = hist.span === "week" ? "This week is still going" : hist.span === "month" ? `${MONTH_FULL[start.getMonth()]} is still going` : `${start.getFullYear()} is still going`;
+    const past = buckets.filter((b) => b.a <= now);
+    const busy = past.reduce((a, b) => (b.km > (a ? a.km : -1) ? b : a), null);
+    const quiet = past.reduce((a, b) => (b.km < (a ? a.km : Infinity) ? b : a), null);
+    $("tpBusyK").textContent = `Busiest ${unit}`;
+    $("tpQuietK").textContent = `Quietest ${unit}`;
+    $("tpBusy").textContent = busy && busy.km > 0 ? `${busy.name} · ${kmTxt(busy.km)}` : "–";
+    $("tpQuiet").textContent = quiet && trips.length ? `${quiet.name} · ${kmTxt(quiet.km)}` : "–";
+    const longest = trips.reduce((a, t) => (t.dist > (a ? a.dist : 0) ? t : a), null);
+    $("tpLong").textContent = longest ? kmTxt(longest.dist) : "–";
+    const days = new Set(trips.map((t) => ymd(new Date(t.start)))).size;
+    const nDays = Math.round(((cur ? Math.min(end, startOfDay(now).getTime() + DAY) : end) - start) / DAY);
+    $("tpDays").textContent = `${days} of ${nDays}`;
+    const listEl = $("tpList");
+    listEl.innerHTML = "";
+    if (!trips.length) { listEl.innerHTML = `<div class="empty">No drives here yet. Drive with the dashboard open and they'll appear by themselves.</div>`; return; }
+    trips.sort((a, b) => b.start - a.start).forEach((t) => {
+      const d = new Date(t.start);
+      const avg = t.moving > 30 ? t.dist / (t.moving / 3600) : 0;
+      const el = document.createElement("div");
+      el.className = "item";
+      el.tabIndex = 0;
+      el.setAttribute("role", "button");
+      el.innerHTML = `<div class="grow"><div class="t"></div><div class="s"></div></div><span class="tag">${t.live ? "NOW" : "REPLAY ›"}</span>`;
+      el.querySelector(".t").textContent = `${DOW[(d.getDay() + 6) % 7]} ${d.getDate()} ${MON[d.getMonth()]} · ${fmtHM(d)}`;
+      el.querySelector(".s").textContent = `${kmTxt(t.dist)} · ${fmtDur(t.moving)} · avg ${Math.round(avg)} km/h · top ${Math.round(t.max)} km/h`;
+      const go = () => openReplay(t);
+      el.addEventListener("click", go);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+      listEl.appendChild(el);
+    });
+  }
+  document.querySelectorAll("[data-span]").forEach((b) => b.addEventListener("click", () => { hist.span = b.dataset.span; hist.off = 0; store.set("histSpan", hist.span); renderHistory(); }));
+  $("tpPrev").addEventListener("click", () => { hist.off--; renderHistory(); });
+  $("tpNext").addEventListener("click", () => { if (hist.off < 0) { hist.off++; renderHistory(); } });
+  function openTrips() { renderHistory(); openSheet("tripsSheet"); }
+  $("tripsLink").addEventListener("click", openTrips);
+
+  // ---------- Route replay ----------
+  const rp = { trip: null, pts: [], p: 0, playing: false, speed: 32, raf: 0, last: 0, delArmed: false };
+  const RP_SPEEDS = [8, 32, 128];
+  async function openReplay(t) {
+    closeSheet("tripsSheet");
+    rp.trip = t; rp.p = 0; rp.playing = false; rp.delArmed = false;
+    $("rpDelete").textContent = "Delete drive";
+    $("rpDelete").hidden = !!t.live;
+    $("rpMsg").textContent = "";
+    rp.pts = t.live ? (active ? active.pts.slice() : []) : (((await tdb.get("routes", t.id).catch(() => null)) || {}).pts || []);
+    const d = new Date(t.start);
+    $("rpWhen").textContent = `${DOW[(d.getDay() + 6) % 7]} ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()} · ${fmtHM(d)} – ${fmtHM(new Date(t.end))}`;
+    $("rpDist").textContent = kmTxt(t.dist);
+    $("rpTime").textContent = fmtDur(t.moving);
+    $("rpAvg").textContent = (t.moving > 30 ? Math.round(t.dist / (t.moving / 3600)) : 0) + " km/h";
+    $("rpMax").textContent = Math.round(t.max) + " km/h";
+    const a = rp.pts[0], b = rp.pts[rp.pts.length - 1];
+    $("rpMaps").href = a && b ? `https://www.google.com/maps/dir/?api=1&origin=${a[0]},${a[1]}&destination=${b[0]},${b[1]}&travelmode=driving` : "https://www.google.com/maps";
+    $("rpSpeed").textContent = rp.speed + "×";
+    openSheet("replaySheet");
+    if (rp.pts.length < 2) $("rpMsg").textContent = "This drive has no route points to show.";
+    requestAnimationFrame(drawReplay);
+  }
+  function rpAt(p) {
+    const P = rp.pts;
+    if (!P.length) return null;
+    const t = P[0][2] + p * (P[P.length - 1][2] - P[0][2]);
+    let i = 1;
+    while (i < P.length - 1 && P[i][2] < t) i++;
+    const A = P[i - 1], B = P[i] || A;
+    const f = B[2] > A[2] ? Math.max(0, Math.min(1, (t - A[2]) / (B[2] - A[2]))) : 1;
+    return { i, lat: A[0] + (B[0] - A[0]) * f, lon: A[1] + (B[1] - A[1]) * f, v: A[3] + (B[3] - A[3]) * f, t };
+  }
+  function drawReplay() {
+    const cv = $("rpCanvas");
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const g = cv.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    g.strokeStyle = "rgba(255,255,255,0.05)"; g.lineWidth = 1;
+    for (let x = 0; x < w; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+    for (let y = 0; y < h; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+    const P = rp.pts;
+    if (P.length < 2) return;
+    const latMid = P.reduce((a, q) => a + q[0], 0) / P.length;
+    const k = Math.cos(dtr(latMid));
+    const xs = P.map((q) => q[1] * k), ys = P.map((q) => -q[0]);
+    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    const pad = 28, sc = Math.min((w - pad * 2) / Math.max(1e-6, maxX - minX), (h - pad * 2) / Math.max(1e-6, maxY - minY));
+    const ox = (w - (maxX - minX) * sc) / 2, oy = (h - (maxY - minY) * sc) / 2;
+    const X = (lon) => ox + (lon * k - minX) * sc, Y = (lat) => oy + (-lat - minY) * sc;
+    g.lineCap = "round"; g.lineJoin = "round";
+    g.strokeStyle = "rgba(160,170,200,0.35)"; g.lineWidth = 5;
+    g.beginPath(); P.forEach((q, i) => (i ? g.lineTo(X(q[1]), Y(q[0])) : g.moveTo(X(q[1]), Y(q[0])))); g.stroke();
+    const cur = rpAt(rp.p);
+    const grad = g.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, colors.a1 || "#b44cff"); grad.addColorStop(1, colors.a2 || "#f5b301");
+    g.strokeStyle = grad; g.lineWidth = 5; g.shadowColor = colors.a1 || "#b44cff"; g.shadowBlur = 10;
+    g.beginPath(); g.moveTo(X(P[0][1]), Y(P[0][0]));
+    for (let i = 1; i < cur.i; i++) g.lineTo(X(P[i][1]), Y(P[i][0]));
+    g.lineTo(X(cur.lon), Y(cur.lat)); g.stroke(); g.shadowBlur = 0;
+    const dot = (lat, lon, col, r) => { g.fillStyle = col; g.beginPath(); g.arc(X(lon), Y(lat), r, 0, Math.PI * 2); g.fill(); };
+    dot(P[0][0], P[0][1], "#3ddc97", 7);
+    dot(P[P.length - 1][0], P[P.length - 1][1], "#ff5470", 7);
+    g.shadowColor = colors.a2 || "#f5b301"; g.shadowBlur = 22;
+    dot(cur.lat, cur.lon, colors.a2 || "#f5b301", 9);
+    g.shadowBlur = 0;
+    dot(cur.lat, cur.lon, "#fff", 3.5);
+    $("rpNow").textContent = Math.round(cur.v) + " km/h";
+    $("rpAt").textContent = fmtHM(new Date(cur.t));
+    $("rpSeek").value = String(Math.round(rp.p * 1000));
+  }
+  function rpTick(now) {
+    if (!rp.playing) return;
+    const P = rp.pts;
+    const span = Math.max(1, P[P.length - 1][2] - P[0][2]);
+    const dt = Math.min(0.25, (now - rp.last) / 1000);
+    rp.last = now;
+    rp.p = Math.min(1, rp.p + (dt * 1000 * rp.speed) / span);
+    drawReplay();
+    if (rp.p >= 1) { setRpPlaying(false); return; }
+    rp.raf = requestAnimationFrame(rpTick);
+  }
+  function setRpPlaying(on) {
+    rp.playing = on && rp.pts.length > 1;
+    $("rpPlayIcon").innerHTML = rp.playing ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+    $("rpPlay").setAttribute("aria-label", rp.playing ? "Pause" : "Play");
+    cancelAnimationFrame(rp.raf);
+    if (rp.playing) { if (rp.p >= 1) rp.p = 0; rp.last = performance.now(); rp.raf = requestAnimationFrame(rpTick); }
+  }
+  function stopReplay() { setRpPlaying(false); }
+  $("rpPlay").addEventListener("click", () => setRpPlaying(!rp.playing));
+  $("rpSeek").addEventListener("input", () => { rp.p = Number($("rpSeek").value) / 1000; drawReplay(); });
+  $("rpSpeed").addEventListener("click", () => { rp.speed = RP_SPEEDS[(RP_SPEEDS.indexOf(rp.speed) + 1) % RP_SPEEDS.length]; $("rpSpeed").textContent = rp.speed + "×"; });
+  $("rpBack").addEventListener("click", () => { stopReplay(); closeSheet("replaySheet"); openTrips(); });
+  $("rpDelete").addEventListener("click", async () => {
+    if (!rp.delArmed) { rp.delArmed = true; $("rpDelete").textContent = "Tap again to delete"; return; }
+    const id = rp.trip.id;
+    await tdb.del(id).catch(() => {});
+    tripsCache = tripsCache.filter((t) => t.id !== id);
+    stopReplay(); closeSheet("replaySheet"); renderTripExtras(); openTrips();
+  });
+  window.addEventListener("resize", () => { if (!$("replaySheet").hidden) drawReplay(); });
+
+  // ---------- Charging / fuel log ----------
+  const UNITS = {
+    ev: { u: "kWh", eff: "km/kWh", one: "charge", many: "Charges", full: "Charged to 100%", title: "Charging", add: "+ Add charge", amt: "kWh added", dock: "Charging", fullOne: "full charge" },
+    petrol: { u: "L", eff: "km/l", one: "fill-up", many: "Fill-ups", full: "Filled to full tank", title: "Fuel mileage", add: "+ Add fuel", amt: "Litres", dock: "Fuel log", fullOne: "full tank" },
+    diesel: { u: "L", eff: "km/l", one: "fill-up", many: "Fill-ups", full: "Filled to full tank", title: "Fuel mileage", add: "+ Add fuel", amt: "Litres", dock: "Fuel log", fullOne: "full tank" },
+    cng: { u: "kg", eff: "km/kg", one: "fill-up", many: "Fill-ups", full: "Filled to full", title: "CNG mileage", add: "+ Add CNG", amt: "Kg", dock: "CNG log", fullOne: "full fill" },
+  };
+  const U = () => UNITS[car.type] || UNITS.ev;
+  let energy = store.get("energy", []);
+  const en = { off: 0 };
+  function effResults() {
+    const list = energy.slice().sort((a, b) => a.odo - b.odo || a.date.localeCompare(b.date));
+    const out = [];
+    let lastFull = null, amt = 0, cost = 0;
+    for (const e of list) {
+      if (lastFull) { amt += e.amount; cost += e.cost || 0; }
+      if (e.full) {
+        if (lastFull && e.odo > lastFull.odo && amt > 0) out.push({ at: e, km: e.odo - lastFull.odo, amount: amt, cost, eff: (e.odo - lastFull.odo) / amt });
+        lastFull = e; amt = 0; cost = 0;
+      }
+    }
+    return out;
+  }
+  function renderEnergy() {
+    const u = U();
+    $("energyTitle").textContent = u.title;
+    $("enAmtLabel").textContent = u.amt;
+    $("enFullLabel").textContent = u.full;
+    $("enAdd").textContent = u.add;
+    $("enChartK").textContent = `${u.eff}, each ${u.fullOne}`;
+    $("enAmtK").textContent = u.u === "L" ? "Litres" : u.u;
+    $("enCountK").textContent = u.many;
+    $("enListK").textContent = `${u.many} this month`;
+    const now = new Date();
+    const m0 = new Date(now.getFullYear(), now.getMonth() + en.off, 1), m1 = new Date(m0.getFullYear(), m0.getMonth() + 1, 1);
+    const key0 = ymd(m0), key1 = ymd(m1);
+    $("enWhen").textContent = `${MONTH_FULL[m0.getMonth()]} ${m0.getFullYear()}`;
+    $("enRange").textContent = en.off === 0 ? "This month" : "";
+    $("enNext").disabled = en.off === 0;
+    const res = effResults();
+    const last = res[res.length - 1];
+    $("enLast").innerHTML = last ? `${last.eff.toFixed(1)}<small>${u.eff}</small>` : "–";
+    $("enLastSub").textContent = last ? `Last ${u.fullOne} · ${Math.round(last.km).toLocaleString("en-IN")} km on ${last.amount.toFixed(1)} ${u.u}` : `Add two ${u.fullOne}s to see your efficiency.`;
+    const inMonth = res.filter((r) => r.at.date >= key0 && r.at.date < key1);
+    const mKm = inMonth.reduce((a, r) => a + r.km, 0), mAmt = inMonth.reduce((a, r) => a + r.amount, 0), mCost = inMonth.reduce((a, r) => a + r.cost, 0);
+    $("enAvg").hidden = !mAmt;
+    if (mAmt) $("enAvg").textContent = `${MON[m0.getMonth()]} average ${(mKm / mAmt).toFixed(1)} ${u.eff}`;
+    const month = energy.filter((e) => e.date >= key0 && e.date < key1).sort((a, b) => b.date.localeCompare(a.date) || b.odo - a.odo);
+    $("enCost").textContent = month.length ? inr(month.reduce((a, e) => a + (e.cost || 0), 0)) : "–";
+    $("enAmt").textContent = month.length ? `${month.reduce((a, e) => a + e.amount, 0).toFixed(1)} ${u.u}` : "–";
+    $("enPerKm").textContent = mKm && mCost ? `₹${(mCost / mKm).toFixed(2)}` : "–";
+    $("enCount").textContent = String(month.length);
+    // Chart: last 10 full charges / tanks
+    const pts = res.slice(-10);
+    const box = $("enChart");
+    if (pts.length < 1) { box.innerHTML = `<div class="empty" style="margin-top:8px">The chart fills in after your first two ${u.fullOne}s.</div>`; }
+    else {
+      const W = 600, H = 200, padX = 34, padT = 26, padB = 30;
+      const vals = pts.map((r) => r.eff), lo = Math.min(...vals), hi = Math.max(...vals);
+      const span = Math.max(0.5, hi - lo);
+      const yOf = (v) => padT + (1 - (v - (lo - span * 0.25)) / (span * 1.5)) * (H - padT - padB);
+      const xOf = (i) => pts.length === 1 ? W / 2 : padX + (i / (pts.length - 1)) * (W - padX * 2);
+      const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const poly = pts.map((r, i) => `${xOf(i).toFixed(1)},${yOf(r.eff).toFixed(1)}`).join(" ");
+      const dots = pts.map((r, i) => {
+        const d = new Date(r.at.date + "T00:00");
+        return `<circle cx="${xOf(i)}" cy="${yOf(r.eff)}" r="5" fill="var(--a1)"/><text x="${xOf(i)}" y="${yOf(r.eff) - 11}" text-anchor="middle" font-size="13" fill="var(--fg)">${r.eff.toFixed(1)}</text><text x="${xOf(i)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--muted)">${d.getDate()} ${MON[d.getMonth()]}</text>`;
+      }).join("");
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${u.eff} for each ${u.fullOne}"><line x1="${padX - 10}" x2="${W - padX + 10}" y1="${yOf(avg)}" y2="${yOf(avg)}" stroke="var(--muted)" stroke-dasharray="5 6" opacity="0.6"/><text x="${padX - 12}" y="${yOf(avg) - 6}" font-size="11" fill="var(--muted)">avg ${avg.toFixed(1)}</text><polyline points="${poly}" fill="none" stroke="var(--a1)" stroke-width="3" stroke-linejoin="round"/>${dots}</svg>`;
+    }
+    // List
+    const listEl = $("enList");
+    listEl.innerHTML = "";
+    if (!month.length) listEl.innerHTML = `<div class="empty">No ${u.many.toLowerCase()} this month.</div>`;
+    month.forEach((e) => {
+      const d = new Date(e.date + "T00:00");
+      const r = res.find((x) => x.at.id === e.id);
+      const el = document.createElement("div");
+      el.className = "item";
+      el.innerHTML = `<div class="grow"><div class="t"></div><div class="s"></div></div><b class="num"></b><button class="iconbtn" type="button" aria-label="Remove">×</button>`;
+      el.querySelector(".t").textContent = `${DOW[(d.getDay() + 6) % 7]} ${d.getDate()} ${MON[d.getMonth()]}`;
+      el.querySelector(".s").textContent = `${e.amount.toFixed(1)} ${u.u}${e.cost ? " · " + inr(e.cost) : ""} · ${e.full ? "full" : "top-up"} · ${Math.round(e.odo).toLocaleString("en-IN")} km`;
+      el.querySelector("b").textContent = r ? `${r.eff.toFixed(1)} ${u.eff}` : "";
+      el.querySelector("button").addEventListener("click", () => { energy = energy.filter((x) => x.id !== e.id); store.set("energy", energy); renderEnergy(); });
+      listEl.appendChild(el);
+    });
+  }
+  $("enPrev").addEventListener("click", () => { en.off--; renderEnergy(); });
+  $("enNext").addEventListener("click", () => { if (en.off < 0) { en.off++; renderEnergy(); } });
+  $("enForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const odo = Number($("enOdo").value), amount = Number($("enAmount").value), cost = Number($("enPrice").value) || 0;
+    if (!(odo > 0) || !(amount > 0)) { $("enMsg").textContent = "Add the odometer reading and how much you added."; return; }
+    energy.push({ id: "e" + Date.now(), date: $("enDate").value || ymd(new Date()), odo, amount, cost, full: $("enFull").checked });
+    store.set("energy", energy);
+    if (odo > car.odo) { car.odo = odo; store.set("car", car); renderTripExtras(); }
+    $("enAmount").value = ""; $("enPrice").value = "";
+    $("enMsg").textContent = "Saved.";
+    en.off = 0;
+    renderEnergy();
+  });
+  function openEnergy() {
+    en.off = 0;
+    $("enDate").value = ymd(new Date());
+    $("enOdo").value = car.odo ? Math.round(car.odo) : "";
+    $("enMsg").textContent = "";
+    renderEnergy();
+    openSheet("energySheet");
+  }
+
+  // ---------- Settings: weather extra, prayer method, drive mode, car ----------
+  function renderAddedSettings() {
+    document.querySelectorAll("[data-extra]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.extra === settings.extra)));
+    $("prayerOpts").hidden = settings.extra !== "prayer";
+    $("prMethod").value = settings.prMethod;
+    $("prHanafi").checked = settings.prHanafi;
+    document.querySelectorAll("[data-auto]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.auto) === settings.driveAuto)));
+    $("carType").value = car.type;
+    $("carOdo").value = car.odo ? Math.round(car.odo) : "";
+    $("svcKm").value = car.svcKm || "";
+    $("svcDate").value = car.svcDate || "";
+  }
+  document.querySelectorAll("[data-extra]").forEach((b) => b.addEventListener("click", () => { settings.extra = b.dataset.extra; store.set("wxExtra", settings.extra); renderAddedSettings(); renderNext(); }));
+  $("prMethod").addEventListener("change", () => { settings.prMethod = $("prMethod").value; store.set("prMethod", settings.prMethod); renderNext(); });
+  $("prHanafi").addEventListener("change", () => { settings.prHanafi = $("prHanafi").checked; store.set("prHanafi", settings.prHanafi); renderNext(); });
+  document.querySelectorAll("[data-auto]").forEach((b) => b.addEventListener("click", () => { settings.driveAuto = Number(b.dataset.auto); store.set("driveAuto", settings.driveAuto); renderAddedSettings(); }));
+  $("carForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    car.type = $("carType").value;
+    const odo = Number($("carOdo").value);
+    if (odo >= 0 && $("carOdo").value !== "") car.odo = odo;
+    car.svcKm = Number($("svcKm").value) || null;
+    car.svcDate = $("svcDate").value || "";
+    store.set("car", car);
+    $("carMsg").textContent = "Saved.";
+    setTimeout(() => { $("carMsg").textContent = ""; }, 2500);
+    renderDockLabels(); renderTripExtras();
+  });
+  $("settingsBtn").addEventListener("click", renderAddedSettings);
+
+  // ---------- Dock: built-in buttons and web buttons you can change ----------
+  const ICON = {
+    play: '<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5 15 12l-4.5 2.5z"/>',
+    pin: '<path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',
+    disc: '<circle cx="12" cy="12" r="8"/><path d="M10.5 9.5 14.5 12l-4 2.5z"/>',
+    news: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12h8M8 15h5"/>',
+    fuel: '<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M4 20h11M7 8h5"/><path d="M14 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
+    plug: '<rect x="5" y="4" width="10" height="16" rx="2"/><path d="m11 8-3 4h4l-3 4"/><path d="M15 10h2a2 2 0 0 1 2 2v3"/>',
+    note: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+    waves: '<circle cx="12" cy="12" r="9"/><path d="M7.5 9.5c3-1 6.5-.6 9 1M8 12.5c2.5-.7 5.3-.4 7.5.8M8.5 15.3c2-.5 4-.3 5.8.6"/>',
+    ball: '<circle cx="12" cy="12" r="8"/><path d="M8 5.5c2 2.5 2 10.5 0 13M16 5.5c-2 2.5-2 10.5 0 13"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+    route: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
+    book: '<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+  };
+  const PRESETS = {
+    youtube: { name: "YouTube", url: "https://m.youtube.com", icon: "play" },
+    maps: { name: "Maps", url: "https://www.google.com/maps", icon: "pin" },
+    ytmusic: { name: "YT Music", url: "https://music.youtube.com", icon: "disc" },
+    spotify: { name: "Spotify", url: "https://open.spotify.com", icon: "waves" },
+    jiosaavn: { name: "JioSaavn", url: "https://www.jiosaavn.com", icon: "note" },
+    news: { name: "News", url: "https://news.google.com", icon: "news" },
+    cricket: { name: "Cricket", url: "https://www.cricbuzz.com", icon: "ball" },
+    weather: { name: "Weather", url: "https://www.google.com/search?q=weather", icon: "sun" },
+    waze: { name: "Waze", url: "https://www.waze.com/live-map", icon: "route" },
+    wiki: { name: "Wikipedia", url: "https://en.m.wikipedia.org", icon: "book" },
+    fuel: { name: "Fuel nearby", url: "https://www.google.com/search?q=petrol+pump+near+me", icon: "fuel" },
+    ev: { name: "EV charge", url: "https://www.google.com/search?q=ev+charging+near+me", icon: "plug" },
+  };
+  const DEFAULT_LINKS = ["youtube", "maps", "ytmusic", "news", "fuel", "ev"].map((p) => ({ p }));
+  let links = store.get("dockLinks", null) || DEFAULT_LINKS.slice();
+  const linkInfo = (l) => (l.p && PRESETS[l.p]) ? PRESETS[l.p] : { name: l.name || "Link", url: l.url || "#", icon: "globe" };
+  const svg = (k) => `<svg viewBox="0 0 24 24">${ICON[k] || ICON.globe}</svg>`;
+  let editIdx = -1, suppressClick = false;
+  function renderDockLinks() {
+    const box = $("dockLinks");
+    box.innerHTML = "";
+    links.forEach((l, i) => {
+      const inf = linkInfo(l);
+      const a = document.createElement("a");
+      a.className = "app-link";
+      a.href = inf.url; a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = svg(inf.icon);
+      a.append(inf.name);
+      let timer = 0;
+      const startHold = () => { clearTimeout(timer); timer = setTimeout(() => { suppressClick = true; a.classList.add("held"); openBtnEditor(i); setTimeout(() => a.classList.remove("held"), 400); }, 600); };
+      const cancelHold = () => clearTimeout(timer);
+      a.addEventListener("pointerdown", startHold);
+      ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => a.addEventListener(ev, cancelHold));
+      a.addEventListener("contextmenu", (e) => { e.preventDefault(); cancelHold(); suppressClick = true; openBtnEditor(i); });
+      a.addEventListener("click", (e) => { if (suppressClick) { e.preventDefault(); suppressClick = false; } });
+      box.appendChild(a);
+    });
+    const add = document.createElement("button");
+    add.type = "button"; add.className = "app-link dock-add";
+    add.innerHTML = svg("plus"); add.append("Add");
+    add.addEventListener("click", () => openBtnEditor(-1));
+    box.appendChild(add);
+  }
+  function saveLinks() { store.set("dockLinks", links); renderDockLinks(); closeSheet("btnSheet"); }
+  function openBtnEditor(i) {
+    editIdx = i;
+    const cur = i >= 0 ? links[i] : null;
+    $("btnTitle").textContent = i >= 0 ? `Change “${linkInfo(cur).name}”` : "Add a button";
+    $("btnRemove").hidden = i < 0;
+    $("btnName").value = cur && !cur.p ? cur.name : "";
+    $("btnUrl").value = cur && !cur.p ? cur.url : "";
+    $("btnPresets").innerHTML = "";
+    Object.entries(PRESETS).forEach(([k, p]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = svg(p.icon);
+      b.append(p.name);
+      b.addEventListener("click", () => { if (editIdx >= 0) links[editIdx] = { p: k }; else links.push({ p: k }); saveLinks(); });
+      $("btnPresets").appendChild(b);
+    });
+    openSheet("btnSheet");
+  }
+  $("btnForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    let url = $("btnUrl").value.trim();
+    if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+    const item = { name: $("btnName").value.trim().slice(0, 16) || "Link", url };
+    if (editIdx >= 0) links[editIdx] = item; else links.push(item);
+    saveLinks();
+  });
+  $("btnRemove").addEventListener("click", () => { if (editIdx >= 0) { links.splice(editIdx, 1); saveLinks(); } });
+  $("btnReset").addEventListener("click", () => { links = DEFAULT_LINKS.slice(); saveLinks(); });
+
+  function renderDockLabels() { $("dockEnergyLabel").textContent = U().dock; }
+  $("dockDrive").addEventListener("click", () => setDrive(true, false));
+  $("dockTimer").addEventListener("click", openTimer);
+  $("dockTrips").addEventListener("click", openTrips);
+  $("dockEnergy").addEventListener("click", openEnergy);
+
+  // ---------- Start the added parts ----------
+  renderDockLinks();
+  renderDockLabels();
+  renderTripExtras();
+  renderNext();
+
   // ---------- Start ----------
   applyStyle(settings.style);
   applyClock(settings.clock24);
@@ -1329,7 +2535,9 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
 
   // Back button inside the app: close an open panel first
   window.auraBack = () => {
-    if (!$("libSheet").hidden || !$("settingsSheet").hidden) { closeSheet("libSheet"); closeSheet("settingsSheet"); return true; }
+    const open = allSheets().filter((w) => !w.hidden);
+    if (open.length) { open.forEach((w) => { w.hidden = true; onSheetClosed(w.id); }); return true; }
+    if (driveOn) { setDrive(false); return true; }
     return false;
   };
 
@@ -1338,7 +2546,12 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
   if (nativeApp) {
     root.classList.add("in-app");
     $("fullBtn").hidden = true;
+    // On the car screen the app says which buttons it can't open yet.
+    let hide = [];
+    try { hide = JSON.parse(nativeApp.hide ? nativeApp.hide() : "[]"); } catch {}
+    try { if (nativeApp.where && nativeApp.where() === "car") root.classList.add("in-car"); } catch {}
     document.querySelectorAll("[data-app]").forEach((b) => {
+      if (hide.includes(b.dataset.app)) return;
       b.hidden = false;
       b.addEventListener("click", () => { try { nativeApp.open(b.dataset.app); } catch {} });
     });

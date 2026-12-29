@@ -469,6 +469,8 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
 .set-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 @media (max-width: 899px) {
   .app.drive { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "speed" "trip" "music"; }
+  .app.drive .readout .value { font-size: clamp(64px, 17vw, 120px); }
+  .app.drive .dial { min-height: 330px; }
   .sheet .split { grid-template-columns: minmax(0, 1fr); }
   .timer-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .presets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -478,6 +480,96 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
   .tsteps { grid-template-columns: 1fr; }
   .bars { height: 150px; }
   .periodbar .seg { margin-left: 0; }
+}
+
+/* ================= Cockpit layout (new default) ================= */
+.road, .tiles, .cockstats { display: none; }
+:root[data-layout="cockpit"] .app:not(.drive) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top top top"
+    "weather road music"
+    "speed road tiles"
+    "dock dock dock";
+}
+:root[data-layout="cockpit"] .app:not(.drive) .clock,
+:root[data-layout="cockpit"] .app:not(.drive) .trip,
+:root[data-layout="cockpit"] .app:not(.drive) .compass { display: none; }
+:root[data-layout="cockpit"] .app:not(.drive) .road { display: block; }
+:root[data-layout="cockpit"] .app:not(.drive) .tiles { display: grid; }
+:root[data-layout="cockpit"] .app:not(.drive) .cockstats { display: grid; }
+
+/* Left: weather + next prayer/sun, then the dial */
+:root[data-layout="cockpit"] .weather { padding: 12px 16px; }
+:root[data-layout="cockpit"] .weather .label, :root[data-layout="cockpit"] .weather .note { display: none; }
+:root[data-layout="cockpit"] .weather .wx { margin-top: 0; }
+:root[data-layout="cockpit"] .weather .wx svg { width: 44px; height: 44px; }
+:root[data-layout="cockpit"] .weather .wx .temp { font-size: clamp(28px, 4.6vmin, 44px); }
+:root[data-layout="cockpit"] .weather .wxnext { margin-top: 6px; padding-top: 6px; }
+:root[data-layout="cockpit"] .speed .label { display: none; }
+:root[data-layout="cockpit"] .speed .limit { display: none; }
+:root[data-layout="cockpit"] .speed .dial { min-height: 180px; }
+.cockstats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; padding: 10px 12px; border-radius: calc(var(--radius) * 0.7); background: var(--panel-2); border: 1px solid var(--line); }
+.cockstats .k { font-size: 12px; color: var(--muted); }
+.cockstats .v { font-family: var(--font-display); font-size: clamp(16px, 2.6vmin, 22px); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cockstats .v small { font-size: 0.62em; color: var(--muted); margin-left: 2px; }
+
+/* Centre: the road scene with the clock over the sky */
+.road { grid-area: road; position: relative; min-height: 260px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #0b0a14; }
+.road canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.road-top { position: absolute; left: 0; right: 0; top: 0; padding: 12px 16px; display: grid; justify-items: center; gap: 2px; text-align: center; pointer-events: none; }
+.road-row { display: flex; align-items: center; gap: 14px; }
+.rtime { font-size: clamp(40px, 7.6vmin, 78px); font-weight: 700; line-height: 1; color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
+.rtime small { font-size: 0.36em; color: rgba(255, 255, 255, 0.8); margin-left: 6px; letter-spacing: 0.08em; }
+.rdate { font-size: 15px; color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
+.rhead { font-size: 14px; font-weight: 700; color: var(--a2-soft); letter-spacing: 0.04em; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
+.rhead.over { color: #fff; background: var(--bad); padding: 2px 10px; border-radius: 999px; text-shadow: none; }
+.rlimit { width: 58px; height: 58px; border-radius: 50%; border: 6px solid var(--bad); background: #fff; color: #111; display: grid; place-items: center; font-weight: 700; font-size: 20px; font-family: "Chakra Petch", sans-serif; pointer-events: auto; cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+.ralerts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.ralerts span { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: rgba(10, 10, 18, 0.62); color: #fff; backdrop-filter: blur(6px); white-space: nowrap; }
+.ralerts span b { color: var(--a2-soft); }
+.ralerts span.warn b { color: #ffcf5a; } .ralerts span.bad { background: color-mix(in srgb, var(--bad) 70%, #000); }
+.road-bottom { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; pointer-events: none; }
+.road-bottom span { font-size: 13px; color: #fff; padding: 4px 12px; border-radius: 999px; background: rgba(10, 10, 18, 0.55); backdrop-filter: blur(6px); }
+
+/* Right: music card and four tiles */
+:root[data-layout="cockpit"] .app:not(.drive) .music { flex-wrap: wrap; gap: 10px 12px; padding: 12px; align-content: center; }
+:root[data-layout="cockpit"] .app:not(.drive) .music .art { width: 64px; height: 64px; }
+:root[data-layout="cockpit"] .app:not(.drive) .music .meta { flex-basis: calc(100% - 80px); }
+:root[data-layout="cockpit"] .app:not(.drive) .music .controls { width: 100%; justify-content: center; }
+:root[data-layout="cockpit"] .app:not(.drive) .music .vol, :root[data-layout="cockpit"] .app:not(.drive) #mShuffle { display: none; }
+.tiles { grid-area: tiles; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: 10px; min-height: 0; }
+.tile { text-align: left; padding: 12px 14px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; min-width: 0; min-height: 96px; color: var(--fg); font: inherit; }
+.tile:hover { border-color: color-mix(in srgb, var(--a1) 55%, var(--line)); }
+.tile .k { font-size: 13px; color: var(--muted); }
+.tile .v { font-family: var(--font-display); font-size: clamp(24px, 4.4vmin, 40px); font-weight: 600; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .v small { font-size: 0.45em; color: var(--muted); margin-left: 4px; font-weight: 500; }
+.tile .s { font-size: 12px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tile .s.ok { color: var(--ok); } .tile .s.warn { color: #ffcf5a; } .tile .s.bad { color: var(--bad); }
+.tile .meter { height: 5px; border-radius: 3px; background: var(--track); overflow: hidden; }
+.tile .meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--a1), var(--a2)); }
+.tile.warn { border-color: color-mix(in srgb, #ffcf5a 55%, var(--line)); }
+.tile.over { border-color: var(--bad); }
+
+/* Bigger dock buttons, like a car's own menu */
+:root[data-layout="cockpit"] .app-link { min-height: 72px; font-size: 14px; }
+:root[data-layout="cockpit"] .app-link svg { width: 30px; height: 30px; }
+
+/* Settings: car colour swatches */
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.swatches button { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; }
+.swatches button[aria-pressed="true"] { outline: 3px solid var(--a2); outline-offset: 2px; }
+
+@media (max-width: 899px) {
+  :root[data-layout="cockpit"] .app:not(.drive) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "top" "road" "speed" "tiles" "music" "weather" "dock";
+  }
+  .road { min-height: 320px; }
+  .tile { min-height: 104px; }
+  :root[data-layout="cockpit"] .speed .dial { min-height: 290px; }
 }
 </style>
 </head>
@@ -517,12 +609,40 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
       <button type="button" id="limitUp" aria-label="Raise speed limit">+</button>
       <div class="cap">Your speed limit</div>
     </div>
+    <div class="cockstats">
+      <div><div class="k">Today</div><div class="v" id="csToday">0.0<small>km</small></div></div>
+      <div><div class="k" id="csEffK">Efficiency</div><div class="v" id="csEff">–</div></div>
+      <div><div class="k">Odometer</div><div class="v" id="csOdo">–</div></div>
+    </div>
   </section>
 
   <section class="panel clock" aria-label="Time">
     <div class="label"><span>Time</span><span id="tz"></span></div>
     <div class="time num" id="time">--:--</div>
     <div class="date" id="date"></div>
+  </section>
+
+  <section class="road" id="roadPanel" aria-label="Road">
+    <canvas id="roadCanvas" aria-hidden="true"></canvas>
+    <div class="road-top">
+      <div class="road-row">
+        <div>
+          <div class="rtime num" id="rTime">--:--</div>
+          <div class="rdate" id="rDate"></div>
+        </div>
+        <button class="rlimit" type="button" id="rLimit" aria-label="Your speed limit, tap to change">80</button>
+      </div>
+      <div class="rhead" id="rHead">Heading N</div>
+      <div class="ralerts" id="rAlerts"></div>
+    </div>
+    <div class="road-bottom"><span id="rBottom">Parked</span></div>
+  </section>
+
+  <section class="tiles" aria-label="Your car today">
+    <button class="tile" type="button" id="tlToday"><span class="k">Driven today</span><span class="v" id="tlTodayV">0.0<small>km</small></span><span class="s" id="tlTodayS">No drives yet</span></button>
+    <button class="tile" type="button" id="tlTrip"><span class="k">This drive</span><span class="v" id="tlTripV">0.0<small>km</small></span><span class="s" id="tlTripS">Starts when you drive off</span></button>
+    <button class="tile" type="button" id="tlCare"><span class="k">Car care</span><span class="v" id="tlCareV">–</span><span class="s" id="tlCareS">Set your next service</span></button>
+    <button class="tile" type="button" id="tlSmooth"><span class="k">Smooth driving</span><span class="v" id="tlSmoothV">100<small>%</small></span><span class="meter"><i id="tlSmoothBar" style="width:100%"></i></span><span class="s" id="tlSmoothS">No hard moments today</span></button>
   </section>
 
   <section class="panel weather" aria-label="Weather">
@@ -716,6 +836,26 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
 
 
     <div class="field">
+      <div class="k">Home screen layout</div>
+      <div class="seg" role="group" aria-label="Layout">
+        <button type="button" data-layout="cockpit" aria-pressed="true">Cockpit (road and car)</button>
+        <button type="button" data-layout="grid" aria-pressed="false">Classic grid</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="k">Road scene</div>
+      <div class="seg" role="group" aria-label="Time of day for the road">
+        <button type="button" data-scene="auto" aria-pressed="true">Auto (by sunset)</button>
+        <button type="button" data-scene="day" aria-pressed="false">Day</button>
+        <button type="button" data-scene="dusk" aria-pressed="false">Dusk</button>
+        <button type="button" data-scene="night" aria-pressed="false">Night</button>
+      </div>
+      <div class="k" style="margin-top:6px">Car colour</div>
+      <div class="swatches" id="carColours"></div>
+    </div>
+
+    <div class="field">
       <div class="k">Weather card also shows</div>
       <div class="seg" role="group" aria-label="Weather card extra">
         <button type="button" data-extra="sun" aria-pressed="true">Sunrise &amp; sunset</button>
@@ -739,8 +879,8 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
     <div class="field">
       <div class="k">Drive mode</div>
       <div class="seg" role="group" aria-label="Open drive mode by itself">
-        <button type="button" data-auto="0" aria-pressed="false">Only when I tap it</button>
-        <button type="button" data-auto="20" aria-pressed="true">Above 20 km/h</button>
+        <button type="button" data-auto="0" aria-pressed="true">Only when I tap it</button>
+        <button type="button" data-auto="20" aria-pressed="false">Above 20 km/h</button>
         <button type="button" data-auto="40" aria-pressed="false">Above 40 km/h</button>
       </div>
       <div class="hint">Drive mode shows one big dial and your trip. It closes by itself a minute after you park.</div>
@@ -819,7 +959,10 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
   <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="tripsTitle">
     <div class="sheet-head">
       <h2 id="tripsTitle">Trips</h2>
-      <button class="iconbtn" type="button" data-close>Done</button>
+      <div class="row">
+        <button class="iconbtn" type="button" id="tpEnd" hidden>End this drive now</button>
+        <button class="iconbtn" type="button" data-close>Done</button>
+      </div>
     </div>
     <div class="periodbar">
       <button class="navbtn" type="button" id="tpPrev" aria-label="Earlier">‹</button>
@@ -1706,7 +1849,7 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
     extra: store.get("wxExtra", "sun"),          // sun | prayer | none
     prMethod: store.get("prMethod", "karachi"),
     prHanafi: store.get("prHanafi", true),
-    driveAuto: store.get("driveAuto", 20),       // 0 = only by hand
+    driveAuto: store.get("driveAuto", 0),        // 0 = only by hand
   });
   const car = Object.assign({ type: "ev", odo: 0, svcKm: null, svcDate: "" }, store.get("car", {}));
   let carSaveTimer = 0;
@@ -1889,6 +2032,7 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
     if (now - (store.get("coordsAt", 0)) > 5 * 60 * 1000) { store.set("coords", { lat: fix.lat, lon: fix.lon }); store.set("coordsAt", now); }
     driveOnFix(kmh);
     timerOnFix(fix, kmh, c);
+    cockpitOnFix(fix, kmh, c);
     maybeAir();
     renderTripExtras();
     if (!renderNext.done) { renderNext.done = true; renderNext(); }
@@ -2168,7 +2312,8 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
   document.querySelectorAll("[data-span]").forEach((b) => b.addEventListener("click", () => { hist.span = b.dataset.span; hist.off = 0; store.set("histSpan", hist.span); renderHistory(); }));
   $("tpPrev").addEventListener("click", () => { hist.off--; renderHistory(); });
   $("tpNext").addEventListener("click", () => { if (hist.off < 0) { hist.off++; renderHistory(); } });
-  function openTrips() { renderHistory(); openSheet("tripsSheet"); }
+  function openTrips() { $("tpEnd").hidden = !active; renderHistory(); openSheet("tripsSheet"); }
+  $("tpEnd").addEventListener("click", () => { $("tripReset").click(); $("tpEnd").hidden = true; renderHistory(); });
   $("tripsLink").addEventListener("click", openTrips);
 
   // ---------- Route replay ----------
@@ -2514,6 +2659,377 @@ button.app-link { border: 0; background: transparent; cursor: pointer; font: inh
   $("dockTimer").addEventListener("click", openTimer);
   $("dockTrips").addEventListener("click", openTrips);
   $("dockEnergy").addEventListener("click", openEnergy);
+
+
+  // =====================================================================
+  // Cockpit layout: road scene with our own car, tiles, smooth driving
+  // =====================================================================
+  const CAR_COLOURS = [
+    { id: "white", name: "Pristine white", body: "#f3f4f6", shade: "#b9bec8" },
+    { id: "grey", name: "Pure grey", body: "#8d939c", shade: "#4e535b" },
+    { id: "red", name: "Flame red", body: "#d7263d", shade: "#7a0f1e" },
+    { id: "blue", name: "Opera blue", body: "#2c5fa8", shade: "#14305e" },
+    { id: "orange", name: "Sunrise orange", body: "#f08a24", shade: "#93460a" },
+    { id: "gold", name: "Gold", body: "#c9a45a", shade: "#7a5d24" },
+    { id: "black", name: "Black", body: "#2a2c31", shade: "#0c0d10" },
+  ];
+  Object.assign(settings, {
+    layout: store.get("layout", "cockpit"),
+    scene: store.get("scene", "auto"),
+    carColour: store.get("carColour", "white"),
+  });
+  function applyLayout() {
+    root.dataset.layout = settings.layout;
+    document.querySelectorAll("[data-layout]").forEach((b) => { if (b.tagName === "BUTTON") b.setAttribute("aria-pressed", String(b.dataset.layout === settings.layout)); });
+    requestAnimationFrame(() => { drawDial(); startRoad(); });
+  }
+
+  // ---------- Smooth driving: hard braking, hard starts, sharp turns (from GPS) ----------
+  let smooth = store.get("smooth", null);
+  const smoothPrev = { t: 0, v: 0, h: null };
+  const smoothCool = { brake: 0, start: 0, turn: 0 };
+  function smoothToday() {
+    const today = ymd(new Date());
+    if (!smooth || smooth.date !== today) smooth = { date: today, brakes: 0, starts: 0, turns: 0 };
+    return smooth;
+  }
+  function smoothEvent(kind, now) {
+    if (now - smoothCool[kind] < 6000) return;
+    smoothCool[kind] = now;
+    const sm = smoothToday();
+    sm[kind === "brake" ? "brakes" : kind === "start" ? "starts" : "turns"]++;
+    store.set("smooth", sm);
+  }
+  function cockpitOnFix(fix, kmh, c) {
+    const p = smoothPrev, now = fix.t;
+    const dt = (now - p.t) / 1000;
+    if (p.t && dt > 0 && dt <= 3 && (c.accuracy || 99) < 25) {
+      const a = (kmh - p.v) / dt;                // km/h per second
+      if (a <= -13 && p.v > 15) smoothEvent("brake", now);
+      else if (a >= 12 && kmh > 10) smoothEvent("start", now);
+      if (typeof c.heading === "number" && !isNaN(c.heading) && p.h !== null && kmh > 25) {
+        const dh = Math.abs(((c.heading - p.h + 540) % 360) - 180) / dt;   // degrees per second
+        if (dh > 35) smoothEvent("turn", now);
+      }
+    }
+    smoothPrev.t = now; smoothPrev.v = kmh;
+    smoothPrev.h = (typeof c.heading === "number" && !isNaN(c.heading) && kmh > 5) ? c.heading : null;
+    renderTiles();
+  }
+
+  // ---------- Tiles and the stats under the dial ----------
+  function renderTiles() {
+    const today = todayKm();
+    const t0 = startOfDay(new Date()).getTime();
+    const todays = tripsCache.filter((t) => t.start >= t0);
+    const todaySec = todays.reduce((a, t) => a + (t.moving || 0), 0) + (active ? s.trip.moving : 0);
+    $("tlTodayV").innerHTML = `${today >= 100 ? Math.round(today) : today.toFixed(1)}<small>km</small>`;
+    const n = todays.length + (active ? 1 : 0);
+    $("tlTodayS").textContent = n ? `${fmtDur(todaySec)} · ${n} drive${n === 1 ? "" : "s"}` : "No drives yet today";
+    const t = s.live ? s.trip : s.demoTrip;
+    $("tlTripV").innerHTML = `${t.dist >= 100 ? Math.round(t.dist) : t.dist.toFixed(1)}<small>km</small>`;
+    const avg = t.moving > 30 ? t.dist / (t.moving / 3600) : 0;
+    $("tlTripS").textContent = !s.live ? "Sample drive" : active ? `${fmtDur(t.moving)} · avg ${Math.round(avg)} km/h` : t.dist > 0 ? "Last drive · ended" : "Starts when you drive off";
+    // Car care
+    const left = car.svcKm ? car.svcKm - car.odo : null;
+    const days = car.svcDate ? Math.ceil((new Date(car.svcDate + "T00:00") - startOfDay(new Date())) / DAY) : null;
+    const care = $("tlCare");
+    care.classList.remove("warn", "over");
+    if (left === null && days === null) {
+      $("tlCareV").textContent = "–"; $("tlCareS").className = "s"; $("tlCareS").textContent = "Set your next service";
+    } else {
+      const over = (left !== null && left <= 0) || (days !== null && days < 0);
+      const warn = !over && ((left !== null && left <= 500) || (days !== null && days <= 7));
+      if (left !== null) $("tlCareV").innerHTML = `${Math.abs(Math.round(left)).toLocaleString("en-IN")}<small>km</small>`;
+      else $("tlCareV").innerHTML = `${Math.abs(days)}<small>days</small>`;
+      $("tlCareS").className = "s " + (over ? "bad" : warn ? "warn" : "");
+      $("tlCareS").textContent = over ? "Service overdue" : left !== null && days !== null ? `to service · or in ${days} days` : "to service";
+      if (over) care.classList.add("over"); else if (warn) care.classList.add("warn");
+    }
+    // Smooth driving
+    const sm = smoothToday();
+    const score = Math.max(0, 100 - 6 * sm.brakes - 4 * sm.starts - 4 * sm.turns);
+    $("tlSmoothV").innerHTML = `${score}<small>%</small>`;
+    $("tlSmoothBar").style.width = score + "%";
+    const bits = [];
+    if (sm.brakes) bits.push(`${sm.brakes} hard brake${sm.brakes === 1 ? "" : "s"}`);
+    if (sm.starts) bits.push(`${sm.starts} hard start${sm.starts === 1 ? "" : "s"}`);
+    if (sm.turns) bits.push(`${sm.turns} sharp turn${sm.turns === 1 ? "" : "s"}`);
+    $("tlSmoothS").textContent = bits.length ? bits.join(", ") : "No hard moments today";
+    // Under the dial: today, efficiency, odometer
+    const res = effResults(), last = res[res.length - 1];
+    $("csToday").innerHTML = `${today >= 100 ? Math.round(today) : today.toFixed(1)}<small>km</small>`;
+    $("csEffK").textContent = car.type === "ev" ? "Efficiency" : "Average";
+    $("csEff").innerHTML = last ? `${last.eff.toFixed(1)}<small>${U().eff}</small>` : "–";
+    $("csOdo").innerHTML = car.odo ? `${Math.round(car.odo).toLocaleString("en-IN")}<small>km</small>` : "–";
+  }
+  $("tlToday").addEventListener("click", openTrips);
+  $("tlTrip").addEventListener("click", openTrips);
+  $("tlCare").addEventListener("click", () => { renderAddedSettings(); openSheet("settingsSheet"); setTimeout(() => $("carForm").scrollIntoView({ block: "center" }), 50); });
+  $("tlSmooth").addEventListener("click", openTrips);
+  $("rLimit").addEventListener("click", () => $("limitUp").click());
+
+  // ---------- Road overlay text (clock, heading, alerts) ----------
+  const DIRS8 = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+  function renderRoadText() {
+    $("rTime").innerHTML = $("time").innerHTML;
+    $("rDate").textContent = $("date").textContent;
+    $("rLimit").textContent = String(s.limit);
+    const over = s.shown > s.limit + 0.5;
+    const head = $("rHead");
+    head.classList.toggle("over", over);
+    head.textContent = over ? "Slow down" : (s.heading != null && s.live) ? `Heading ${DIRS8[Math.round(s.heading / 45) % 8]} · ${Math.round(s.heading)}°` : "AuraDrive";
+    const al = [];
+    if (!$("aqiChip").hidden) al.push(`<span class="${/Smog/.test($("aqiText").textContent) ? "bad" : ""}">${$("aqiText").textContent}</span>`);
+    const nx = $("wxNext");
+    if (!nx.hidden) { const k = nx.querySelector(".k"), b = nx.querySelector("b"), i = nx.querySelector(".in"); if (k && b) al.push(`<span>${k.textContent} <b>${b.textContent}</b> ${i ? i.textContent.replace("·", "") : ""}</span>`); }
+    const sv = serviceState();
+    if (sv && sv.cls) al.push(`<span class="${sv.cls === "over" ? "bad" : "warn"}">${sv.txt}</span>`);
+    $("rAlerts").innerHTML = al.join("");
+    const t = s.live ? s.trip : s.demoTrip;
+    $("rBottom").textContent = s.shown < 3 ? (active ? `Stopped · this drive ${kmTxt(t.dist)}` : "Parked") : `This drive ${kmTxt(t.dist)} · ${fmtDur(t.moving)}`;
+  }
+  setInterval(() => { if (settings.layout === "cockpit") { renderRoadText(); renderTiles(); } }, 1000);
+
+  // ---------- The road scene (drawn here, no pictures) ----------
+  const road = { raf: 0, last: 0, off: 0, bend: 0, bendT: 0, bird: 0, brake: 0, prevShown: 0, stars: null, cw: 0, ch: 0 };
+  const SCENES = {
+    day: { sky: ["#5aa7f2", "#bfe0ff"], haze: "#e6f2ff", hill: ["#7fa3bd", "#9cb9cc"], ground: ["#8fae8b", "#5f7d5c"], road: ["#5b616b", "#3d424a"], line: "rgba(255,255,255,0.92)", edge: "rgba(255,255,255,0.85)", tree: ["#3f7a45", "#2d5a33"], trunk: "#5a4632", lamp: false, glow: 0 },
+    dusk: { sky: ["#241a4d", "#f2876a"], haze: "#ffb38a", hill: ["#4b3463", "#6b4572"], ground: ["#3b2f4a", "#22192c"], road: ["#36333f", "#211f28"], line: "rgba(255,240,220,0.85)", edge: "rgba(255,220,200,0.6)", tree: ["#2b2c3b", "#1d1e2a"], trunk: "#24202a", lamp: true, glow: 0.5 },
+    night: { sky: ["#04050c", "#1c1640"], haze: null, hill: ["#120f24", "#1a1533"], ground: ["#0b0a14", "#06050b"], road: ["#1d1c26", "#121119"], line: "rgba(255,255,255,0.75)", edge: "rgba(255,255,255,0.45)", tree: ["#0f141a", "#0a0e12"], trunk: "#0b0d10", lamp: true, glow: 1 },
+  };
+  function sceneNow() {
+    if (settings.scene !== "auto") return settings.scene;
+    const where = s.coords || store.get("coords", null) || { lat: 19.07, lon: 72.88 };
+    const now = new Date();
+    const t = dayTimes(now, where.lat, where.lon);
+    const rise = t.sunrise ? t.sunrise.getTime() : 0, set = t.sunset ? t.sunset.getTime() : 0, n = now.getTime();
+    const W = 40 * 60 * 1000;
+    if (!rise || !set) return "night";
+    if (Math.abs(n - set) < W || Math.abs(n - rise) < W) return "dusk";
+    return n > rise && n < set ? "day" : "night";
+  }
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function hexA(hex, a) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex).trim());
+    if (!m) return `rgba(180,76,255,${a})`;
+    const n = parseInt(m[1], 16);
+    return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+  }
+  function drawRoad(now) {
+    road.raf = 0;
+    const cv = $("roadCanvas");
+    if (settings.layout !== "cockpit" || document.hidden || !cv.offsetParent) return;
+    road.raf = requestAnimationFrame(drawRoad);
+    if (now - road.last < 30) return;              // about 30 frames a second is plenty
+    const dt = Math.min(0.1, (now - (road.last || now)) / 1000);
+    road.last = now;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    if (road.cw !== w || road.ch !== h) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); road.cw = w; road.ch = h; road.stars = null; }
+    const g = cv.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const P = SCENES[sceneNow()];
+    const kmh = s.shown;
+    // Above 40 km/h the view rises a little to show more of the road
+    road.bird += ((kmh > 40 ? 1 : 0) - road.bird) * Math.min(1, dt * 1.2);
+    road.off = (road.off + (kmh / 3.6) * dt * 0.9) % 1000;
+    // Gentle bends, more of them when moving
+    road.bendT += dt * (0.05 + kmh / 900);
+    const targetBend = Math.sin(road.bendT) * 0.55 + Math.sin(road.bendT * 2.3 + 1) * 0.25;
+    road.bend += (targetBend - road.bend) * Math.min(1, dt * 0.8);
+    const decel = (road.prevShown - kmh) / Math.max(dt, 1e-3);
+    road.prevShown = kmh;
+    road.brake += ((decel > 4 || kmh < 2 ? 1 : 0) - road.brake) * Math.min(1, dt * 6);
+
+    const hz = h * lerp(0.47, 0.38, road.bird);            // horizon
+    // Sky
+    let gr = g.createLinearGradient(0, 0, 0, hz);
+    gr.addColorStop(0, P.sky[0]); gr.addColorStop(1, P.sky[1]);
+    g.fillStyle = gr; g.fillRect(0, 0, w, hz + 1);
+    if (P.glow) {   // a glow of the dashboard's colour on the horizon
+      const rg = g.createRadialGradient(w / 2, hz, 0, w / 2, hz, w * 0.6);
+      rg.addColorStop(0, hexA(colors.a1 || "#b44cff", 0.38 * P.glow));
+      rg.addColorStop(1, "transparent");
+      g.fillStyle = rg; g.fillRect(0, 0, w, hz + 2);
+    }
+    if (!P.haze) {   // stars at night
+      if (!road.stars) { road.stars = Array.from({ length: 70 }, () => [Math.random() * w, Math.random() * hz * 0.85, Math.random() * 1.2 + 0.3]); }
+      g.fillStyle = "rgba(255,255,255,0.7)";
+      road.stars.forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); });
+    }
+    // Hills, two layers that drift a little with the bends
+    const hill = (amp, freq, phase, col, shift) => {
+      g.fillStyle = col;
+      g.beginPath(); g.moveTo(0, hz + 1);
+      for (let x = 0; x <= w; x += 8) g.lineTo(x, hz - amp * (0.55 + 0.45 * Math.sin(x * freq + phase + road.bend * shift)) - amp * 0.25 * Math.sin(x * freq * 2.7 + phase));
+      g.lineTo(w, hz + 1); g.closePath(); g.fill();
+    };
+    hill(h * 0.09, 0.006, 1.3, P.hill[1], 0.6);
+    hill(h * 0.06, 0.011, 4.1, P.hill[0], 1.2);
+    // Ground
+    gr = g.createLinearGradient(0, hz, 0, h);
+    gr.addColorStop(0, P.ground[0]); gr.addColorStop(1, P.ground[1]);
+    g.fillStyle = gr; g.fillRect(0, hz, w, h - hz);
+    if (P.haze) { gr = g.createLinearGradient(0, hz - 6, 0, hz + 24); gr.addColorStop(0, P.haze + "00"); gr.addColorStop(0.4, P.haze + "aa"); gr.addColorStop(1, P.haze + "00"); g.fillStyle = gr; g.fillRect(0, hz - 6, w, 30); }
+
+    // Road in perspective: t = 1 at the bottom of the screen, 0 at the horizon
+    const roadHalf = w * lerp(0.36, 0.3, road.bird);
+    const vpx = w / 2 + road.bend * w * 0.22;
+    const yAt = (t) => hz + (h - hz) * t;
+    const xAt = (t) => lerp(vpx, w / 2, t) + road.bend * w * 0.1 * Math.sin(t * Math.PI) * (1 - t);
+    const N = 40;
+    g.beginPath();
+    for (let i = 0; i <= N; i++) { const t = i / N; g.lineTo(xAt(t) - roadHalf * t, yAt(t)); }
+    for (let i = N; i >= 0; i--) { const t = i / N; g.lineTo(xAt(t) + roadHalf * t, yAt(t)); }
+    g.closePath();
+    gr = g.createLinearGradient(0, hz, 0, h);
+    gr.addColorStop(0, P.road[1]); gr.addColorStop(1, P.road[0]);
+    g.fillStyle = gr; g.fill();
+    // Edge lines
+    g.strokeStyle = P.edge; g.lineWidth = 1;
+    for (const side of [-1, 1]) {
+      g.beginPath();
+      for (let i = 2; i <= N; i++) { const t = i / N; g.lineTo(xAt(t) + side * roadHalf * t * 0.94, yAt(t)); }
+      g.lineWidth = 2.2; g.stroke();
+    }
+    // Lane dashes that move toward you with your speed (depth z: 1 = bottom, larger = farther)
+    const seg = 6, near = 1;
+    g.fillStyle = P.line;
+    for (let k = 0; k < 26; k++) {
+      const z0 = near + k * seg - (road.off % seg);
+      const z1 = z0 + seg * 0.5;
+      if (z0 <= 0.2) continue;
+      const t0 = Math.min(1.2, 1 / (z0 * 0.18 + 0.82)), t1 = 1 / (z1 * 0.18 + 0.82);
+      if (t1 < 0.02) break;
+      for (const lane of [-1 / 3, 1 / 3]) {
+        const xa = xAt(t0) + lane * roadHalf * t0, xb = xAt(t1) + lane * roadHalf * t1;
+        const wa = Math.max(0.6, 5 * t0), wb = Math.max(0.4, 5 * t1);
+        g.beginPath(); g.moveTo(xa - wa, yAt(t0)); g.lineTo(xa + wa, yAt(t0)); g.lineTo(xb + wb, yAt(t1)); g.lineTo(xb - wb, yAt(t1)); g.closePath(); g.fill();
+      }
+    }
+    // Trees and street lamps beside the road, far ones first
+    const items = [];
+    for (let k = 0; k < 18; k++) {
+      const z = 2 + k * 9 - (road.off % 9);
+      if (z <= 0.5) continue;
+      const t = 1 / (z * 0.18 + 0.82);
+      items.push({ t, side: k % 2 ? 1 : -1, kind: k % 3 === 0 && P.lamp ? "lamp" : "tree", k });
+    }
+    items.sort((a, b) => a.t - b.t).forEach(({ t, side, kind, k }) => {
+      const x = xAt(t) + side * roadHalf * t * (1.32 + 0.12 * ((k * 7) % 3)), y = yAt(t);
+      const sz = h * 0.2 * t;
+      if (kind === "tree") {
+        g.fillStyle = P.trunk; g.fillRect(x - sz * 0.04, y - sz * 0.5, sz * 0.08, sz * 0.5);
+        g.fillStyle = P.tree[k % 2];
+        g.beginPath(); g.arc(x, y - sz * 0.72, sz * 0.32, 0, 6.283); g.fill();
+        g.beginPath(); g.arc(x - sz * 0.18, y - sz * 0.55, sz * 0.22, 0, 6.283); g.fill();
+        g.beginPath(); g.arc(x + sz * 0.18, y - sz * 0.56, sz * 0.22, 0, 6.283); g.fill();
+      } else {
+        const top = y - sz * 1.25, arm = -side * sz * 0.28;
+        g.strokeStyle = "#3a3d46"; g.lineWidth = Math.max(1, sz * 0.04);
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x, top); g.lineTo(x + arm, top); g.stroke();
+        const rg = g.createRadialGradient(x + arm, top, 0, x + arm, top, sz * 0.5);
+        rg.addColorStop(0, "rgba(255,214,140,0.9)"); rg.addColorStop(1, "rgba(255,214,140,0)");
+        g.fillStyle = rg; g.beginPath(); g.arc(x + arm, top, sz * 0.5, 0, 6.283); g.fill();
+      }
+    });
+    drawCar(g, w, h, P);
+  }
+  // A crossover seen from behind, drawn from simple shapes
+  function drawCar(g, w, h, P) {
+    const col = CAR_COLOURS.find((c) => c.id === settings.carColour) || CAR_COLOURS[0];
+    const cw = Math.min(w * 0.36, h * 0.62) * lerp(1, 0.8, road.bird);
+    const ch = cw * 0.62;
+    const cx = w / 2 + road.bend * w * 0.015;
+    const by = h - h * lerp(0.06, 0.12, road.bird);    // bottom of the tyres
+    const x0 = cx - cw / 2, y0 = by - ch;
+    const rr = (x, y, ww, hh, r) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, ww, hh, r) : g.rect(x, y, ww, hh); };
+    // Shadow
+    let gr = g.createRadialGradient(cx, by, cw * 0.1, cx, by, cw * 0.62);
+    gr.addColorStop(0, "rgba(0,0,0,0.55)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr; g.beginPath(); g.ellipse(cx, by - 2, cw * 0.62, ch * 0.16, 0, 0, 6.283); g.fill();
+    // Tyres
+    g.fillStyle = "#111216";
+    rr(x0 + cw * 0.06, by - ch * 0.22, cw * 0.16, ch * 0.24, cw * 0.03); g.fill();
+    rr(x0 + cw * 0.78, by - ch * 0.22, cw * 0.16, ch * 0.24, cw * 0.03); g.fill();
+    // Body
+    gr = g.createLinearGradient(0, y0 + ch * 0.35, 0, by);
+    gr.addColorStop(0, col.body); gr.addColorStop(1, col.shade);
+    g.fillStyle = gr;
+    g.beginPath();
+    g.moveTo(x0 + cw * 0.04, by - ch * 0.12);
+    g.lineTo(x0 + cw * 0.02, y0 + ch * 0.5);
+    g.quadraticCurveTo(x0 + cw * 0.03, y0 + ch * 0.38, x0 + cw * 0.12, y0 + ch * 0.36);
+    g.lineTo(x0 + cw * 0.88, y0 + ch * 0.36);
+    g.quadraticCurveTo(x0 + cw * 0.97, y0 + ch * 0.38, x0 + cw * 0.98, y0 + ch * 0.5);
+    g.lineTo(x0 + cw * 0.96, by - ch * 0.12);
+    g.closePath(); g.fill();
+    // Roof and rear glass (a sloping coupe roof)
+    gr = g.createLinearGradient(0, y0, 0, y0 + ch * 0.38);
+    gr.addColorStop(0, col.shade); gr.addColorStop(1, col.body);
+    g.fillStyle = gr;
+    g.beginPath();
+    g.moveTo(x0 + cw * 0.13, y0 + ch * 0.37);
+    g.lineTo(x0 + cw * 0.25, y0 + ch * 0.05);
+    g.quadraticCurveTo(x0 + cw * 0.5, y0 - ch * 0.02, x0 + cw * 0.75, y0 + ch * 0.05);
+    g.lineTo(x0 + cw * 0.87, y0 + ch * 0.37);
+    g.closePath(); g.fill();
+    gr = g.createLinearGradient(0, y0 + ch * 0.08, 0, y0 + ch * 0.34);
+    gr.addColorStop(0, "#2b3240"); gr.addColorStop(1, "#0d1016");
+    g.fillStyle = gr;
+    g.beginPath();
+    g.moveTo(x0 + cw * 0.19, y0 + ch * 0.33);
+    g.lineTo(x0 + cw * 0.28, y0 + ch * 0.09);
+    g.quadraticCurveTo(x0 + cw * 0.5, y0 + ch * 0.04, x0 + cw * 0.72, y0 + ch * 0.09);
+    g.lineTo(x0 + cw * 0.81, y0 + ch * 0.33);
+    g.closePath(); g.fill();
+    g.strokeStyle = "rgba(255,255,255,0.18)"; g.lineWidth = Math.max(1, cw * 0.006);
+    g.beginPath(); g.moveTo(x0 + cw * 0.3, y0 + ch * 0.3); g.lineTo(x0 + cw * 0.38, y0 + ch * 0.11); g.stroke();
+    // Full-width light bar (brighter when braking or stopped)
+    const lb = y0 + ch * 0.47, glow = 0.45 + 0.55 * road.brake;
+    g.shadowColor = `rgba(255,40,60,${0.6 * glow})`; g.shadowBlur = cw * 0.06 * glow;
+    g.fillStyle = `rgba(255,${Math.round(40 + 30 * (1 - glow))},${Math.round(60 + 20 * (1 - glow))},${0.55 + 0.45 * glow})`;
+    rr(x0 + cw * 0.06, lb, cw * 0.88, ch * 0.045, ch * 0.02); g.fill();
+    rr(x0 + cw * 0.05, lb - ch * 0.02, cw * 0.14, ch * 0.09, ch * 0.03); g.fill();
+    rr(x0 + cw * 0.81, lb - ch * 0.02, cw * 0.14, ch * 0.09, ch * 0.03); g.fill();
+    g.shadowBlur = 0;
+    // Bumper, number plate and badge
+    g.fillStyle = "rgba(0,0,0,0.32)";
+    rr(x0 + cw * 0.08, by - ch * 0.2, cw * 0.84, ch * 0.08, ch * 0.03); g.fill();
+    g.fillStyle = "#f4f5f7";
+    rr(cx - cw * 0.12, y0 + ch * 0.6, cw * 0.24, ch * 0.11, ch * 0.015); g.fill();
+    g.fillStyle = "#1a1c22"; g.font = `700 ${Math.round(ch * 0.07)}px "Chakra Petch", sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("AURA", cx, y0 + ch * 0.656);
+    g.fillStyle = "rgba(255,255,255,0.5)"; g.beginPath(); g.arc(cx, y0 + ch * 0.54, ch * 0.022, 0, 6.283); g.fill();
+  }
+  function startRoad() { if (!road.raf && settings.layout === "cockpit") road.raf = requestAnimationFrame(drawRoad); }
+  document.addEventListener("visibilitychange", startRoad);
+  window.addEventListener("resize", startRoad);
+
+  // ---------- Settings for the cockpit ----------
+  function renderCockpitSettings() {
+    document.querySelectorAll("button[data-layout]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.layout === settings.layout)));
+    document.querySelectorAll("[data-scene]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.scene === settings.scene)));
+    const box = $("carColours");
+    box.innerHTML = "";
+    CAR_COLOURS.forEach((c) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.title = c.name; b.setAttribute("aria-label", c.name);
+      b.style.background = `linear-gradient(160deg, ${c.body}, ${c.shade})`;
+      b.setAttribute("aria-pressed", String(c.id === settings.carColour));
+      b.addEventListener("click", () => { settings.carColour = c.id; store.set("carColour", c.id); renderCockpitSettings(); });
+      box.appendChild(b);
+    });
+  }
+  document.querySelectorAll("button[data-layout]").forEach((b) => b.addEventListener("click", () => { settings.layout = b.dataset.layout; store.set("layout", settings.layout); applyLayout(); renderCockpitSettings(); }));
+  document.querySelectorAll("[data-scene]").forEach((b) => b.addEventListener("click", () => { settings.scene = b.dataset.scene; store.set("scene", settings.scene); renderCockpitSettings(); }));
+  $("settingsBtn").addEventListener("click", renderCockpitSettings);
+
+  applyLayout();
+  renderTiles();
+  renderRoadText();
 
   // ---------- Start the added parts ----------
   renderDockLinks();
